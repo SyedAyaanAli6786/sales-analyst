@@ -1,0 +1,100 @@
+user_id,role,region,sub_region,territory_code,primary_language,country,joined_date
+U001,Chief Digital Officer,,,,en,US,2013-09-29
+U002,Global Sales Head,,,,en,US,2013-12-28
+U003,Global Finance Controller,,,,en,US,2018-07-23
+U004,Regional Sales Manager,NA,NA,,en,US,2021-03-06
+U005,Regional Sales Manager,BR,BR-South,,pt,BR,2021-02-02
+U006,Regional Sales Manager,BR,BR-Center,,pt,BR,2016-09-28
+U007,Regional Sales Manager,EU,EU,,en,FR,2012-01-31
+U008,Regional Sales Manager,IN,IN-North-Central,,hi,IN,2017-09-04
+U009,Regional Sales Manager,IN,IN-West-South,,en,IN,2020-04-24
+U010,Regional Finance Controller,NA,,,en,US,2017-06-29
+U011,Regional Finance Controller,BR,,,pt,BR,2017-07-30
+U012,Regional Finance Controller,EU,,,en,FR,2019-06-09
+U013,Regional Finance Controller,IN,,,en,IN,2016-02-24
+U014,Territory Manager,NA,NA,NA-C01,en,US,2024-04-23
+U015,Territory Manager,NA,NA,NA-C02,en,US,2012-08-11
+U016,Territory Manager,NA,NA,NA-C03,en,US,2019-02-25
+U017,Territory Manager,NA,NA,NA-C04,en,US,2012-08-16
+U018,Territory Manager,NA,NA,NA-P01,en,US,2014-03-05
+U019,Territory Manager,NA,NA,NA-P02,en,US,2022-10-25
+U020,Territory Manager,NA,NA,NA-D01,en,US,2012-09-24
+U021,Territory Manager,NA,NA,NA-K01,en,CA,2022-03-24
+U022,Territory Manager,BR,BR-South,BR-S01,pt,BR,2020-03-13
+U023,Territory Manager,BR,BR-South,BR-S02,pt,BR,2015-08-20
+U024,Territory Manager,BR,BR-South,BR-S03,pt,BR,2021-09-07
+U025,Territory Manager,BR,BR-South,BR-S04,pt,BR,2018-06-11
+U026,Territory Manager,BR,BR-Center,BR-C01,pt,BR,2020-03-12
+U027,Territory Manager,BR,BR-Center,BR-C02,pt,BR,2020-04-04
+U028,Territory Manager,BR,BR-Center,BR-C03,pt,BR,2019-07-03
+U029,Territory Manager,BR,BR-Center,BR-C04,pt,BR,2020-04-07
+U030,Territory Manager,EU,EU,EU-FR1,fr,FR,2018-03-24
+U031,Territory Manager,EU,EU,EU-FR2,fr,FR,2015-06-04
+U032,Territory Manager,EU,EU,EU-DE1,de,DE,2014-04-30
+U033,Territory Manager,EU,EU,EU-PL1,pl,PL,2012-04-28
+U034,Territory Manager,EU,EU,EU-RO1,ro,RO,2023-06-15
+U035,Territory Manager,EU,EU,EU-ES1,es,ES,2017-08-05
+U036,Territory Manager,EU,EU,EU-IT1,it,IT,2018-05-20
+U037,Territory Manager,EU,EU,EU-UK1,en,GB,2012-08-29
+U038,Territory Manager,IN,IN-North-Central,IN-N01,pa,IN,2017-02-09
+U039,Territory Manager,IN,IN-North-Central,IN-N02,hi,IN,2022-04-22
+U040,Territory Manager,IN,IN-North-Central,IN-N03,hi,IN,2023-05-10
+U041,Territory Manager,IN,IN-North-Central,IN-C01,hi,IN,2020-04-05
+U042,Territory Manager,IN,IN-West-South,IN-W01,mr,IN,2016-10-23
+U043,Territory Manager,IN,IN-West-South,IN-W02,mr,IN,2022-01-16
+U044,Territory Manager,IN,IN-West-South,IN-W03,gu,IN,2021-07-18
+U045,Territory Manager,IN,IN-West-South,IN-S01,te,IN,2015-10-12
+U046,Territory Manager,IN,IN-West-South,IN-S02,kn,IN,2021-03-25
+U047,Territory Manager,IN,IN-West-South,IN-S03,te,IN,2016-11-12
+U048,Field Agronomist,NA,NA,NA-C01,en,US,2019-03-09
+U049,Field Agronomist,NA,NA,NA-C02,en,US,2018-01-05
+U050,Field Agronomist,NA,NA,NA-C03,en,US,2014-10-26
+U051,Field Agronomist,NA,NA,NA-C04,en,US,2017-07-10
+U052,Field Agronomist,NA,NA,NA-P02,en,US,2022-03-18
+U053,Field Agronomist,NA,NA,NA-D01,en,US,2012-03-03
+U054,Field Agronomist,BR,BR-South,BR-S01,pt,BR,2019-01-02
+U055,Field Agronomist,BR,BR-South,BR-S02,pt,BR,2019-12-10
+U056,Field Agronomist,BR,BR-South,BR-S03,pt,BR,2016-06-01
+U057,Field Agronomist,BR,BR-South,BR-S04,pt,BR,2013-10-18
+U058,Field Agronomist,BR,BR-Center,BR-C02,pt,BR,2022-08-10
+U059,Field Agronomist,EU,EU,EU-FR1,fr,FR,2016-10-07
+U060,Field Agronomist,EU,EU,EU-FR2,fr,FR,2022-05-18
+U061,Field Agronomist,EU,EU,EU-PL1,pl,PL,2015-11-15
+U062,Field Agronomist,EU,EU,EU-RO1,ro,RO,2014-03-22
+U063,Field Agronomist,EU,EU,EU-ES1,es,ES,2012-08-28
+U064,Field Agronomist,EU,EU,EU-IT1,it,IT,2012-06-08
+U065,Field Agronomist,EU,EU,EU-UK1,en,GB,2015-05-17
+U066,Field Agronomist,IN,IN-North-Central,IN-N01,pa,IN,2017-08-30
+U067,Field Agronomist,IN,IN-North-Central,IN-N02,hi,IN,2019-12-07
+U068,Field Agronomist,IN,IN-North-Central,IN-N03,hi,IN,2014-07-20
+U069,Field Agronomist,IN,IN-North-Central,IN-C01,hi,IN,2016-04-18
+U070,Field Agronomist,IN,IN-West-South,IN-W01,mr,IN,2015-08-30
+U071,Field Agronomist,IN,IN-West-South,IN-W02,mr,IN,2022-08-22
+U072,Field Agronomist,IN,IN-West-South,IN-W03,gu,IN,2014-12-04
+U073,Field Agronomist,IN,IN-West-South,IN-S01,te,IN,2015-07-22
+U074,Field Agronomist,IN,IN-West-South,IN-S02,kn,IN,2017-05-21
+U075,Field Agronomist,IN,IN-West-South,IN-S03,te,IN,2019-02-07
+U076,Key Account Manager,NA,,,en,US,2018-01-20
+U077,Key Account Manager,NA,,,en,US,2014-10-01
+U078,Key Account Manager,BR,,,pt,BR,2023-08-10
+U079,Key Account Manager,BR,,,pt,BR,2023-09-12
+U080,Key Account Manager,BR,,,pt,BR,2018-08-19
+U081,Key Account Manager,EU,,,en,FR,2021-06-18
+U082,Key Account Manager,EU,,,en,FR,2023-10-09
+U083,Key Account Manager,IN,,,en,IN,2013-11-05
+U084,Key Account Manager,IN,,,en,IN,2023-05-13
+U085,Key Account Manager,IN,,,en,IN,2022-02-27
+U086,Sales Operations Analyst,NA,,,en,US,2013-03-07
+U087,Sales Operations Analyst,BR,,,pt,BR,2021-10-21
+U088,Sales Operations Analyst,BR,,,pt,BR,2015-05-10
+U089,Sales Operations Analyst,EU,,,en,FR,2024-03-28
+U090,Sales Operations Analyst,IN,,,en,IN,2020-09-19
+U091,Sales Operations Analyst,IN,,,en,IN,2018-04-11
+U092,BI Analyst,,,,en,US,2020-02-18
+U093,BI Analyst,,,,en,US,2016-06-13
+U094,BI Analyst,,,,en,US,2024-03-20
+U095,BI Analyst,,,,en,US,2023-10-05
+U096,BI Analyst,,,,en,IN,2019-04-18
+U097,Loyalty Program Manager,NA,,,en,US,2014-06-07
+U098,Loyalty Program Manager,BR,,,pt,BR,2016-11-04
+U099,Loyalty Program Manager,IN,,,en,IN,2016-08-05

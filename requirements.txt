@@ -1,0 +1,10 @@
+duckdb
+fastapi
+uvicorn
+pandas
+pyyaml
+pytest
+httpx
+python-pptx
+scikit-learn
+anthropic

@@ -1,0 +1,129 @@
+distributor_id,distributor_name,region_code,territory_code,currency,tier,onboarded_date,credit_limit_local,kam_user_id
+D1001,Timonova Grain and Agronomy,NA,NA-C01,USD,Gold,2025-12-01,1490000,
+D1002,Vadora Ag Supply,NA,NA-C01,USD,Gold,2020-05-01,2350000,
+D1003,Tenelena Farm Inputs,NA,NA-C02,USD,Platinum,2013-08-01,6100000,U077
+D1004,Morosar Ag Supply,NA,NA-C02,USD,Platinum,2018-11-01,5290000,U077
+D1005,Mavalex Grain and Agronomy,NA,NA-C03,USD,Gold,2016-12-01,3570000,
+D1006,Bemarena Ag Supply,NA,NA-C03,USD,Gold,2017-02-01,3980000,
+D1007,Marinum Farm Inputs,NA,NA-C04,USD,Platinum,2017-09-01,6540000,U076
+D1008,Suliso Grain and Agronomy,NA,NA-C04,USD,Platinum,2020-04-01,4320000,
+D1009,Calanex Grain and Agronomy,NA,NA-P01,USD,Gold,2017-11-01,2220000,
+D1010,Kolano Crop Services,NA,NA-P01,USD,Platinum,2018-04-01,4850000,U077
+D1011,Momonar Ag Supply,NA,NA-P02,USD,Platinum,2015-09-01,5260000,
+D1012,Doberex Crop Services,NA,NA-P02,USD,Platinum,2017-03-01,5650000,U076
+D1013,Sabero Crop Services,NA,NA-P02,USD,Gold,2020-11-01,3740000,
+D1014,Dorine Ag Supply,NA,NA-D01,USD,Platinum,2018-07-01,4580000,
+D1015,Modora Crop Services,NA,NA-D01,USD,Platinum,2018-07-01,7480000,U076
+D1016,Gavenex Farm Inputs,NA,NA-K01,CAD,Platinum,2020-11-01,6350000,
+D1017,Nemonex Ag Supply,NA,NA-K01,CAD,Gold,2011-03-01,2700000,
+D1018,Comercial Agricola Gaterum,BR,BR-S01,BRL,Silver,2011-02-01,3990000,
+D1019,Temaro Agro Distribuidora,BR,BR-S01,BRL,Silver,2013-07-01,6960000,
+D1020,Agropecuaria Lorinar,BR,BR-S01,BRL,Silver,2020-01-01,6110000,
+D1021,Vemone Agro Distribuidora,BR,BR-S01,BRL,Gold,2020-02-01,18110000,U079
+D1022,Agropecuaria Tevenum,BR,BR-S02,BRL,Silver,2009-08-01,8690000,
+D1023,Riranar Agro Distribuidora,BR,BR-S02,BRL,Silver,2020-07-01,6150000,
+D1024,Agropecuaria Loveno,BR,BR-S02,BRL,Silver,2013-10-01,8180000,
+D1025,Comercial Agricola Vetalex,BR,BR-S02,BRL,Gold,2020-03-01,8370000,
+D1026,Agropecuaria Gavalena,BR,BR-S02,BRL,Gold,2014-07-01,10660000,
+D1027,Agropecuaria Surinum,BR,BR-S03,BRL,Gold,2022-11-01,12460000,
+D1028,Agropecuaria Maroso,BR,BR-S03,BRL,Gold,2019-08-01,25730000,U078
+D1029,Agropecuaria Momonum,BR,BR-S03,BRL,Gold,2012-05-01,13870000,U079
+D1030,Teranar Insumos Agricolas,BR,BR-S03,BRL,Gold,2014-04-01,9440000,
+D1031,Agropecuaria Venelena,BR,BR-S04,BRL,Gold,2010-11-01,11920000,
+D1032,Rarino Insumos Agricolas,BR,BR-S04,BRL,Gold,2016-07-01,11410000,
+D1033,Ramona Insumos Agricolas,BR,BR-S04,BRL,Gold,2016-09-01,9250000,
+D1034,Camonena Agro Distribuidora,BR,BR-S04,BRL,Gold,2009-03-01,13200000,
+D1035,Comercial Agricola Sarose,BR,BR-C01,BRL,Silver,2018-10-01,4710000,
+D1036,Nebere Agro Distribuidora,BR,BR-C01,BRL,Silver,2009-03-01,9100000,
+D1037,Ridoria Agro Distribuidora,BR,BR-C01,BRL,Silver,2020-12-01,6490000,
+D1038,Pamarex Insumos Agricolas,BR,BR-C01,BRL,Gold,2013-01-01,16990000,U080
+D1039,Agropecuaria Sumaro,BR,BR-C01,BRL,Gold,2013-03-01,21090000,U078
+D1040,Comercial Agricola Panelova,BR,BR-C02,BRL,Silver,2021-01-01,8780000,
+D1041,Vavala Agro Distribuidora,BR,BR-C02,BRL,Gold,2015-03-01,12730000,
+D1042,Tinelum Agro Distribuidora,BR,BR-C02,BRL,Silver,2018-02-01,6000000,
+D1043,Agropecuaria Carinar,BR,BR-C02,BRL,Gold,2021-09-01,10780000,U080
+D1044,Comercial Agricola Kotera,BR,BR-C03,BRL,Platinum,2011-01-01,24550000,U078
+D1045,Agropecuaria Nerane,BR,BR-C03,BRL,Gold,2016-08-01,20580000,U080
+D1046,Agropecuaria Lomare,BR,BR-C03,BRL,Gold,2013-04-01,7200000,
+D1047,Agropecuaria Vasoris,BR,BR-C03,BRL,Gold,2025-11-01,6870000,
+D1048,Lotala Agro Distribuidora,BR,BR-C04,BRL,Gold,2013-06-01,9610000,
+D1049,Comercial Agricola Ridoria,BR,BR-C04,BRL,Gold,2018-07-01,21140000,U079
+D1050,Agropecuaria Gaberum,BR,BR-C04,BRL,Gold,2018-12-01,10880000,
+D1051,Comercial Agricola Velisa,BR,BR-C04,BRL,Gold,2025-12-01,5590000,
+D1052,Kodorex Agri Distribution,EU,EU-FR1,EUR,Silver,2015-06-01,1110000,
+D1053,Coop Gavala,EU,EU-FR1,EUR,Platinum,2010-01-01,7060000,U081
+D1054,Lomaris Agrar,EU,EU-FR1,EUR,Silver,2016-08-01,1190000,
+D1055,Dotalum Agro Trade,EU,EU-FR2,EUR,Silver,2015-11-01,1470000,
+D1056,Coop Cadoro,EU,EU-FR2,EUR,Silver,2022-11-01,850000,
+D1057,Caterum Agro Trade,EU,EU-FR2,EUR,Gold,2018-01-01,2600000,U082
+D1058,Coop Venelia,EU,EU-DE1,EUR,Gold,2022-06-01,4000000,U081
+D1059,Cavalar Agrar,EU,EU-DE1,EUR,Silver,2018-04-01,1060000,
+D1060,Tinela Agrar,EU,EU-DE1,EUR,Silver,2022-11-01,680000,
+D1061,Berosova Agrar,EU,EU-PL1,EUR,Silver,2013-04-01,1320000,
+D1062,Coop Telisar,EU,EU-PL1,EUR,Gold,2016-09-01,1990000,
+D1063,Movale Agri Distribution,EU,EU-PL1,EUR,Gold,2009-07-01,2080000,
+D1064,Monelia Agri Distribution,EU,EU-RO1,EUR,Silver,2023-06-01,1000000,
+D1065,Terinia Agro Trade,EU,EU-RO1,EUR,Gold,2010-07-01,1210000,
+D1066,Coop Ralanova,EU,EU-RO1,EUR,Gold,2015-10-01,2430000,
+D1067,Raterum Agrar,EU,EU-ES1,EUR,Silver,2022-11-01,540000,
+D1068,Radorum Agro Trade,EU,EU-ES1,EUR,Gold,2017-03-01,2620000,
+D1069,Coop Nerino,EU,EU-ES1,EUR,Silver,2009-06-01,660000,
+D1070,Masorena Agro Trade,EU,EU-ES1,EUR,Silver,2017-04-01,1190000,
+D1071,Masorex Agro Trade,EU,EU-IT1,EUR,Silver,2025-10-01,300000,
+D1072,Kosorova Agrar,EU,EU-IT1,EUR,Silver,2010-06-01,670000,
+D1073,Wilerino Agri Distribution,EU,EU-IT1,EUR,Gold,2017-02-01,2330000,U082
+D1074,Gavenum Agro Trade,EU,EU-UK1,GBP,Gold,2023-03-01,1970000,U082
+D1075,Parana Agri Distribution,EU,EU-UK1,GBP,Platinum,2013-01-01,2820000,U081
+D1076,Coop Palisar,EU,EU-UK1,GBP,Silver,2022-09-01,540000,
+D1077,Malanex Krishi Kendra,IN,IN-N01,INR,Silver,2023-02-01,58000000,U085
+D1078,Lotalena Krishi Kendra,IN,IN-N01,INR,Silver,2018-10-01,25640000,
+D1079,Telanena Seeds and Pesticides,IN,IN-N01,INR,Silver,2022-10-01,43500000,
+D1080,Riroso Agro Agencies,IN,IN-N01,INR,Silver,2017-02-01,28450000,
+D1081,Vatale Agro Agencies,IN,IN-N01,INR,Silver,2020-12-01,21740000,
+D1082,Sumone Agro Agencies,IN,IN-N01,INR,Silver,2013-01-01,17460000,
+D1083,Parosar Agri Traders,IN,IN-N02,INR,Silver,2016-10-01,12560000,
+D1084,Momonex Agro Agencies,IN,IN-N02,INR,Silver,2016-12-01,33140000,
+D1085,Sarose Seeds and Pesticides,IN,IN-N02,INR,Silver,2025-10-01,14250000,
+D1086,Modoria Seeds and Pesticides,IN,IN-N02,INR,Silver,2013-08-01,85370000,U084
+D1087,Rilisis Agro Agencies,IN,IN-N02,INR,Silver,2021-11-01,16970000,
+D1088,Molane Agri Traders,IN,IN-N02,INR,Silver,2022-04-01,31810000,
+D1089,Doberex Seeds and Pesticides,IN,IN-N03,INR,Silver,2013-11-01,42960000,
+D1090,Savalena Agro Agencies,IN,IN-N03,INR,Silver,2017-03-01,32120000,
+D1091,Titere Seeds and Pesticides,IN,IN-N03,INR,Silver,2023-03-01,30180000,
+D1092,Mamare Agri Traders,IN,IN-N03,INR,Silver,2020-04-01,39550000,
+D1093,Velane Seeds and Pesticides,IN,IN-N03,INR,Silver,2020-04-01,18530000,
+D1094,Valania Agro Agencies,IN,IN-C01,INR,Silver,2016-10-01,13700000,
+D1095,Vamarena Seeds and Pesticides,IN,IN-C01,INR,Silver,2013-12-01,80620000,U083
+D1096,Pavenova Agro Agencies,IN,IN-C01,INR,Silver,2013-03-01,22280000,
+D1097,Rarosex Agri Traders,IN,IN-C01,INR,Silver,2009-02-01,59150000,U085
+D1098,Kovenar Agro Agencies,IN,IN-C01,INR,Silver,2014-10-01,42260000,
+D1099,Vesoria Agri Traders,IN,IN-W01,INR,Silver,2021-09-01,80900000,U084
+D1100,Suberova Krishi Kendra,IN,IN-W01,INR,Silver,2017-11-01,26840000,
+D1101,Titera Seeds and Pesticides,IN,IN-W01,INR,Silver,2011-01-01,15530000,
+D1102,Rilisar Agri Traders,IN,IN-W01,INR,Silver,2012-05-01,44070000,
+D1103,Terosia Agri Traders,IN,IN-W01,INR,Silver,2013-05-01,36360000,
+D1104,Kovalar Agro Agencies,IN,IN-W02,INR,Silver,2016-09-01,47840000,
+D1105,Rivalis Seeds and Pesticides,IN,IN-W02,INR,Silver,2023-03-01,32410000,
+D1106,Garanova Seeds and Pesticides,IN,IN-W02,INR,Silver,2022-06-01,18210000,
+D1107,Modore Agri Traders,IN,IN-W02,INR,Silver,2013-11-01,14110000,
+D1108,Morinena Agri Traders,IN,IN-W02,INR,Silver,2011-06-01,26220000,
+D1109,Dotala Agro Agencies,IN,IN-W03,INR,Silver,2012-09-01,29500000,
+D1110,Ritalova Krishi Kendra,IN,IN-W03,INR,Silver,2021-08-01,43630000,
+D1111,Garana Seeds and Pesticides,IN,IN-W03,INR,Silver,2023-09-01,84640000,U083
+D1112,Berinova Krishi Kendra,IN,IN-W03,INR,Gold,2018-10-01,146380000,U083
+D1113,Vevala Krishi Kendra,IN,IN-W03,INR,Silver,2014-09-01,19640000,
+D1114,Rimonia Agri Traders,IN,IN-S01,INR,Silver,2013-04-01,51060000,
+D1115,Korinis Agro Agencies,IN,IN-S01,INR,Silver,2011-04-01,27540000,
+D1116,Teberar Seeds and Pesticides,IN,IN-S01,INR,Silver,2020-07-01,24880000,
+D1117,Tevalex Agro Agencies,IN,IN-S01,INR,Silver,2023-04-01,40500000,
+D1118,Velanis Agri Traders,IN,IN-S01,INR,Silver,2021-02-01,36080000,
+D1119,Donelia Agri Traders,IN,IN-S02,INR,Silver,2012-02-01,68840000,U085
+D1120,Tedoro Agri Traders,IN,IN-S02,INR,Silver,2015-04-01,6840000,
+D1121,Patalis Agro Agencies,IN,IN-S02,INR,Silver,2022-10-01,24940000,
+D1122,Parosena Krishi Kendra,IN,IN-S02,INR,Silver,2021-09-01,15350000,
+D1123,Beterova Seeds and Pesticides,IN,IN-S02,INR,Silver,2020-03-01,23280000,
+D1124,Tinelum Agri Traders,IN,IN-S03,INR,Silver,2013-06-01,50950000,U084
+D1125,Matero Agro Agencies,IN,IN-S03,INR,Silver,2011-08-01,22130000,
+D1126,Sarino Krishi Kendra,IN,IN-S03,INR,Silver,2014-12-01,36900000,
+D1127,Neberar Krishi Kendra,IN,IN-S03,INR,Silver,2015-12-01,57270000,
+D1128,Dovene Agro Agencies,IN,IN-S03,INR,Silver,2009-01-01,27090000,
