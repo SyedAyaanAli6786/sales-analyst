@@ -1,0 +1,21 @@
+# Held-out probe: the same gold answers asked in different words. Written after the main set, before looking at how the parser fares.
+- {gold: M01, user: U002, q: "company revenue for FY2026"}
+- {gold: M03, user: U002, q: "what was net revenue in FY26"}
+- {gold: M05, user: U002, q: "Brazil net sales for the year"}
+- {gold: M09, user: U002, q: "overall returns percentage this fiscal year"}
+- {gold: M12, user: U002, q: "how is BR-South doing against target in FY2026"}
+- {gold: M15, user: U002, q: "what do Brazilian distributors owe us in overdue invoices"}
+- {gold: M16, user: U002, q: "Brazil receivables older than 90 days"}
+- {gold: M18, user: U002, q: "pending scheme credits for India"}
+- {gold: M19, user: U002, q: "days taken to issue credit notes in India"}
+- {gold: M20, user: U002, q: "seed sales FY26"}
+- {gold: D01, user: U002, q: "list the EU distributors that have lapsed"}
+- {gold: D03, user: U002, q: "any Brazil distributors that stopped ordering?"}
+- {gold: D07, user: U002, q: "biggest 5 distributors in India"}
+- {gold: D10, user: U042, q: "dealers not scanning in my territory"}
+- {gold: P01, user: U022, q: "BR-S02 sales please"}
+- {gold: P02, user: U070, q: "what's overdue?"}
+- {gold: P05, user: U042, q: "give me IN-W02 numbers"}
+- {gold: A01, user: U002, q: "predict next quarter sales for EU-UK1"}
+- {gold: A02, user: U002, q: "how will the year finish"}
+- {gold: A04, user: U002, q: "how do we compare with competitors in Brazil"}
