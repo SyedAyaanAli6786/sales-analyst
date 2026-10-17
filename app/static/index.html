@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Analyst</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">Sales Analyst</div>
+    <div class="who">
+      <label for="persona" class="who-l">Viewing as</label>
+      <select id="persona" aria-label="Viewing as"></select>
+      <span id="scope" class="chip chip-scope" title="Everything on this page is limited to this scope"></span>
+      <button id="theme" class="btn ghost" aria-label="Toggle light or dark mode">Theme</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Screens">
+    <button data-tab="ask">Ask</button>
+    <button data-tab="brief">Visit brief</button>
+    <button data-tab="pack">Monday pack</button>
+    <button data-tab="bridge">Numbers don't match?</button>
+    <button data-tab="health">Data health</button>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="tab-ask" class="screen"></section>
+  <section id="tab-brief" class="screen" hidden></section>
+  <section id="tab-pack" class="screen" hidden></section>
+  <section id="tab-bridge" class="screen" hidden></section>
+  <section id="tab-health" class="screen" hidden></section>
+</main>
+<footer class="foot">Data extract as of 30 Sep 2026. Brazil ends 21 Sep 2026. Prototype: identity is mocked, no data leaves this machine.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
