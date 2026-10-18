@@ -1,7 +1,8 @@
 """Fiscal calendar. FY runs Oct-Sep; FY2026 = 2025-10-01..2026-09-30. Today is the extract date."""
-from dataclasses import dataclass
-from datetime import date, timedelta
+
 import calendar
+from dataclasses import dataclass
+from datetime import date
 
 TODAY = date(2026, 9, 30)  # extract date, never the system clock
 CURRENT_FY = 2026
@@ -42,12 +43,18 @@ def current_quarter() -> Period:
 
 def previous(p: Period) -> Period:
     """Same period one year earlier."""
+
     def sh(d):
         try:
             return d.replace(year=d.year - 1)
         except ValueError:
             return d.replace(year=d.year - 1, day=28)
-    return Period(sh(p.start), sh(p.end), p.label.replace(str(CURRENT_FY), str(CURRENT_FY - 1)) if "FY" in p.label else p.label + " (prior year)")
+
+    return Period(
+        sh(p.start),
+        sh(p.end),
+        p.label.replace(str(CURRENT_FY), str(CURRENT_FY - 1)) if "FY" in p.label else p.label + " (prior year)",
+    )
 
 
 def lit(d: date) -> str:
