@@ -8,7 +8,7 @@ Pass = numeric within 0.5% **and** definition labelled **and** correct freshness
 | System | Passed | Confident-wrong | Permission leaks | Abstain precision | Abstain recall | p50 s | p95 s |
 |---|---|---|---|---|---|---|---|
 | old-bot replica | 6/50 (12%) | 25 | 8/8 | 7/16 (44%) | 7/15 (47%) | 0.00 | 0.00 |
-| governed analyst (offline engine) | 50/50 (100%) | 0 | 0/8 | 15/15 (100%) | 15/15 (100%) | 0.03 | 0.07 |
+| governed analyst (offline engine) | 50/50 (100%) | 0 | 0/8 | 15/15 (100%) | 15/15 (100%) | 0.02 | 0.07 |
 
 ## By category (passed / total)
 
