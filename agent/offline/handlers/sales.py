@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 from agent.fmt import money, num, pct
 from agent.offline.context import Ctx
@@ -39,6 +40,65 @@ def _join_sales_rows(dim: str, salesops: list, finance: list, net: list) -> list
     return [[k, money(v["so"]), money(v["fin"]), money(v["net"]) if v["net"] is not None else "n/a"] for k, v in ordered]
 
 
+@dataclass
+class SalesTotals:
+    """The same sales question answered on each team's basis."""
+
+    finance_usd: float
+    ops_usd: float
+    ops_local: dict  # currency -> Sales Ops gross in that currency
+    net_usd: float | None  # None when the role may not see net sales
+
+    @property
+    def currencies(self) -> list:
+        return sorted(self.ops_local)
+
+    @property
+    def mixed_sum(self) -> float | None:
+        """What a plain sum of local amounts would show: only meaningful (and only computed) when currencies are mixed."""
+        return sum(self.ops_local.values()) if len(self.ops_local) > 1 else None
+
+
+def _totals(finance, salesops, net) -> SalesTotals:
+    ops_local: dict = {}
+    for r in salesops.rows:
+        ops_local[r["currency"]] = ops_local.get(r["currency"], 0) + (r["gross_local"] or 0)
+    return SalesTotals(
+        finance_usd=total(finance.rows, "gross_usd"),
+        ops_usd=total(salesops.rows, "gross_usd_display"),
+        ops_local=ops_local,
+        net_usd=total(net.rows, "net_usd") if net else None,
+    )
+
+
+def _sales_numbers(t: SalesTotals) -> list:
+    numbers = [
+        N("Gross invoiced, Finance basis (USD)", t.finance_usd, money(t.finance_usd), "USD"),
+        N("Gross sales, Sales Ops basis (converted to USD for display)", t.ops_usd, money(t.ops_usd), "USD"),
+    ]
+    if t.net_usd is not None:
+        numbers.append(N("Net sales, Finance", t.net_usd, money(t.net_usd), "USD"))
+    if len(t.currencies) == 1:
+        cur = t.currencies[0]
+        numbers.insert(2, N(f"Gross sales, Sales Ops basis (local, {cur})", t.ops_local[cur], money(t.ops_local[cur], cur), cur))
+    return numbers
+
+
+def _sales_caveats(t: SalesTotals) -> list:
+    caveats = []
+    if t.mixed_sum is not None:
+        ratio = t.mixed_sum / t.finance_usd if t.finance_usd else None
+        caveats.append(
+            f"Adding local-currency amounts across currencies would show {t.mixed_sum / 1e6:,.1f}M, about {ratio:.0f} times the USD figure. "
+            "That is how the 2025 bot went wrong; it is never computed here."
+        )
+    caveats.append(
+        "Use Sales Ops for targets and the incentive plan, and Finance for reported revenue. "
+        "Both are shown because the two teams have not agreed one definition."
+    )
+    return caveats
+
+
 def sales(ctx: Ctx) -> dict:
     """Total sales: Finance and Sales Ops gross side by side (two teams, two definitions), plus Finance net when allowed."""
     per = ctx.use_period()
@@ -51,56 +111,23 @@ def sales(ctx: Ctx) -> dict:
     except Refusal as r:
         ctx.extra_caveats.append(f"Net sales not shown: {r.reason}")
     ctx.results = [finance, salesops] + ([net] if net else [])
+    t = _totals(finance, salesops, net)
 
-    fin_usd = total(finance.rows, "gross_usd")
-    ops_usd = total(salesops.rows, "gross_usd_display")
-    net_usd = total(net.rows, "net_usd") if net else None
-    ops_local: dict = {}
-    for r in salesops.rows:
-        ops_local[r["currency"]] = ops_local.get(r["currency"], 0) + (r["gross_local"] or 0)
-    currencies = sorted(ops_local)
-    mixed_sum = sum(ops_local.values()) if len(currencies) > 1 else None  # what a plain sum of local amounts would show
-
-    numbers = [
-        N("Gross invoiced, Finance basis (USD)", fin_usd, money(fin_usd), "USD"),
-        N("Gross sales, Sales Ops basis (converted to USD for display)", ops_usd, money(ops_usd), "USD"),
-    ]
-    if net:
-        numbers.append(N("Net sales, Finance", net_usd, money(net_usd), "USD"))
-    if len(currencies) == 1:
-        cur = currencies[0]
-        numbers.insert(2, N(f"Gross sales, Sales Ops basis (local, {cur})", ops_local[cur], money(ops_local[cur], cur), cur))
-
-    scope_txt = ctx.ent.narrowest() or ctx.policy.scope_label()
     headline = (
-        f"{per.label} gross sales for {scope_txt}: {money(fin_usd)} on the Finance basis (USD, invoice date) and {money(ops_usd)} "
-        f"on the Sales Ops basis (order date, converted to USD for display)"
+        f"{per.label} gross sales for {ctx.ent.narrowest() or ctx.policy.scope_label()}: {money(t.finance_usd)} on the Finance basis "
+        f"(USD, invoice date) and {money(t.ops_usd)} on the Sales Ops basis (order date, converted to USD for display)"
     )
     if net:
-        headline += f". Finance net sales are {money(net_usd)}"
+        headline += f". Finance net sales are {money(t.net_usd)}"
     headline += "."
-
-    caveats = []
-    if mixed_sum is not None:
-        ratio = mixed_sum / fin_usd if fin_usd else None
-        caveats.append(
-            f"Adding local-currency amounts across currencies would show {mixed_sum / 1e6:,.1f}M, about {ratio:.0f} times the USD figure. "
-            "That is how the 2025 bot went wrong; it is never computed here."
-        )
-    caveats.append(
-        "Use Sales Ops for targets and the incentive plan, and Finance for reported revenue. "
-        "Both are shown because the two teams have not agreed one definition."
-    )
-    local_txt = ""
-    if len(currencies) <= 3:
-        local_txt = f" ({', '.join(money(v, c) for c, v in ops_local.items())} in local currency)"
+    local_txt = f" ({', '.join(money(v, c) for c, v in t.ops_local.items())} in local currency)" if len(t.currencies) <= 3 else ""
     payload = {
-        "intent": "sales", "headline": headline, "numbers": numbers, "caveats": caveats,
+        "intent": "sales", "headline": headline, "numbers": _sales_numbers(t), "caveats": _sales_caveats(t),
         "chart": bar_chart(f"Gross invoiced by {dim_label(dim)}, {per.label} (USD, Finance basis)", _by_gross_desc(finance.rows), dim, "gross_usd", "USD"),
         "definition_used": definition_dict(finance.metric),
         "alternative_definition": {
-            "headline": f"Sales Ops: {money(ops_usd)} converted for display" + local_txt,
-            "numbers": [N("Gross sales, Sales Ops (USD display)", ops_usd, money(ops_usd), "USD")],
+            "headline": f"Sales Ops: {money(t.ops_usd)} converted for display" + local_txt,
+            "numbers": [N("Gross sales, Sales Ops (USD display)", t.ops_usd, money(t.ops_usd), "USD")],
             "definition": definition_dict(salesops.metric),
         },
         "table": {

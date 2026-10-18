@@ -23,6 +23,33 @@ _DEFAULT_WEATHER_PERIOD = Period(
 )  # the season the Brazil returns event follows
 
 
+def _bridge_steps(b: dict) -> list:
+    """Waterfall steps from Sales Ops gross to Finance net. `b` is the one row of the bridge metric."""
+    ops_gross, invoice_basis, all_lines = b["s1_salesops_usd_display"], b["s2_invoice_date_basis"], b["s3_gross_all_lines"]
+    return [
+        {"label": "Sales Ops gross (USD display)", "value": ops_gross, "kind": "total"},
+        {"label": "Date basis: order to invoice", "value": invoice_basis - ops_gross, "kind": "delta"},
+        {"label": "Negative lines", "value": all_lines - invoice_basis, "kind": "delta"},
+        {"label": "Returns", "value": -b["returns_usd"], "kind": "delta"},
+        {"label": "Scheme credits", "value": -b["credits_usd"], "kind": "delta"},
+        {"label": "Finance net", "value": all_lines - b["returns_usd"] - b["credits_usd"], "kind": "total"},
+    ]  # fmt: skip
+
+
+def _attainment_numbers(attainment) -> list:
+    """Sales Ops attainment (and gross vs target in local currency when there is one currency), if targets are available."""
+    if not (attainment and attainment.rows and attainment.rows[0]["attainment"] is not None):
+        return []
+    t = attainment.rows[0]
+    single_currency = t["n_cur"] == 1
+    label = "Sales Ops attainment (local)" if single_currency else "Sales Ops attainment (USD display)"
+    numbers = [N(label, t["attainment"], pct(t["attainment"]), "%")]
+    if single_currency:
+        shown = f"{money(t['sales_local'], t['currency'])} of {money(t['target_local'], t['currency'])}"
+        numbers.append(N("Sales Ops gross vs target (local)", t["sales_local"], shown, t["currency"]))
+    return numbers
+
+
 def reconcile(ctx: Ctx) -> dict:
     """The bridge from Sales Ops gross to Finance net, one step per reason the two numbers differ."""
     per = ctx.use_period()
@@ -30,18 +57,9 @@ def reconcile(ctx: Ctx) -> dict:
     bridge = ctx.tools.reconcile(filters=filters, period=per)
     ctx.results = [bridge]
     b = bridge.rows[0]
-    ops_gross, invoice_basis, all_lines = b["s1_salesops_usd_display"], b["s2_invoice_date_basis"], b["s3_gross_all_lines"]
-    returns, credits = b["returns_usd"], b["credits_usd"]
-    finance_net = all_lines - returns - credits
-    steps = [
-        {"label": "Sales Ops gross (USD display)", "value": ops_gross, "kind": "total"},
-        {"label": "Date basis: order to invoice", "value": invoice_basis - ops_gross, "kind": "delta"},
-        {"label": "Negative lines", "value": all_lines - invoice_basis, "kind": "delta"},
-        {"label": "Returns", "value": -returns, "kind": "delta"},
-        {"label": "Scheme credits", "value": -credits, "kind": "delta"},
-        {"label": "Finance net", "value": finance_net, "kind": "total"},
-    ]  # fmt: skip
-    numbers = [N(s["label"], s["value"], money(s["value"]), "USD") for s in steps]
+    steps = _bridge_steps(b)
+    ops_gross, finance_net = steps[0]["value"], steps[-1]["value"]
+    date_basis, negative_lines = steps[1]["value"], steps[2]["value"]
     currencies = b["currencies"]
     local_txt = (
         f" (local: {money(b['salesops_local_mixed_check'], currencies)})"
@@ -50,8 +68,8 @@ def reconcile(ctx: Ctx) -> dict:
     )
     headline = (
         f"{per.label}: Sales Ops gross is {money(ops_gross)}{local_txt}; Finance net is {money(finance_net)}. "
-        f"The {money(ops_gross - finance_net)} gap is the date basis ({money(invoice_basis - ops_gross)}), "
-        f"negative lines ({money(all_lines - invoice_basis)}), returns ({money(-returns)}) and scheme credits ({money(-credits)})."
+        f"The {money(ops_gross - finance_net)} gap is the date basis ({money(date_basis)}), "
+        f"negative lines ({money(negative_lines)}), returns ({money(steps[3]['value'])}) and scheme credits ({money(steps[4]['value'])})."
     )
     attainment = None
     try:
@@ -59,28 +77,9 @@ def reconcile(ctx: Ctx) -> dict:
         ctx.results.append(attainment)
     except (Refusal, CapExceeded):
         pass  # roles without targets still get the bridge
-    if attainment and attainment.rows and attainment.rows[0]["attainment"] is not None:
-        t = attainment.rows[0]
-        single_currency = t["n_cur"] == 1
-        numbers.append(
-            N(
-                "Sales Ops attainment (local)" if single_currency else "Sales Ops attainment (USD display)",
-                t["attainment"],
-                pct(t["attainment"]),
-                "%",
-            )
-        )
-        if single_currency:
-            numbers.append(
-                N(
-                    "Sales Ops gross vs target (local)",
-                    t["sales_local"],
-                    f"{money(t['sales_local'], t['currency'])} of {money(t['target_local'], t['currency'])}",
-                    t["currency"],
-                )
-            )
     payload = {
-        "intent": "reconcile", "headline": headline, "numbers": numbers,
+        "intent": "reconcile", "headline": headline,
+        "numbers": [N(s["label"], s["value"], money(s["value"]), "USD") for s in steps] + _attainment_numbers(attainment),
         "chart": {"type": "waterfall", "title": f"Sales Ops gross to Finance net, {per.label} (USD)", "steps": steps},
         "caveats": [
             "The USD conversion is applied at each line's invoice-month average rate, including on the Sales Ops view, so the first step is a change of unit, not a loss.",
