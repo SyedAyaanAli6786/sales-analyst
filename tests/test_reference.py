@@ -1,9 +1,12 @@
 """Reference numbers from the research pass, re-derived through the certified metric layer (0.5% tolerance)."""
-import pytest
+
 from datetime import date
+
+import pytest
+
 from access.policy import load_policy, scoped_session
+from metrics.periods import fq_bounds, fy_bounds, season_window
 from metrics.registry import Params, run_metric
-from metrics.periods import fy_bounds, fq_bounds, season_window
 
 P = load_policy("U002")
 S = scoped_session(P)
@@ -27,7 +30,12 @@ def test_net_fy():
     assert close(rows("net_sales_finance", period=fy_bounds(2026))[0]["net_usd"], 604.0e6)
 
 
-REG = {"BR": (206.7, 15.7, 17.0, 174.0), "EU": (149.2, 1.3, 8.9, 139.0), "IN": (84.0, 0.7, 5.6, 77.7), "NA": (229.7, 2.2, 14.2, 213.3)}
+REG = {
+    "BR": (206.7, 15.7, 17.0, 174.0),
+    "EU": (149.2, 1.3, 8.9, 139.0),
+    "IN": (84.0, 0.7, 5.6, 77.7),
+    "NA": (229.7, 2.2, 14.2, 213.3),
+}
 
 
 @pytest.mark.parametrize("reg", REG)
@@ -36,14 +44,21 @@ def test_region_fy26(reg):
     r = next(x for x in r if x["region_code"] == reg)
     g, ret, cr, net = REG[reg]
     # reference values are rounded to 0.1M, so compare within half a rounding step
-    assert all(abs(a - b * 1e6) <= 0.051e6 for a, b in ((r["gross_usd"], g), (r["returns_usd"], ret), (r["credits_usd"], cr), (r["net_usd"], net)))
+    assert all(
+        abs(a - b * 1e6) <= 0.051e6
+        for a, b in ((r["gross_usd"], g), (r["returns_usd"], ret), (r["credits_usd"], cr), (r["net_usd"], net))
+    )
 
 
 def test_mixed_currency_sum_is_what_old_bot_produced():
     # raw, duplicate-including sum by order date: the thing the governed layer must never serve
     from warehouse.db import get_con
+
     c = get_con().cursor()
-    v = {r[0]: r[1] for r in c.execute("select fy(order_date), sum(invoice_amount_local) from sell_in_orders group by 1").fetchall()}
+    v = {
+        r[0]: r[1]
+        for r in c.execute("select fy(order_date), sum(invoice_amount_local) from sell_in_orders group by 1").fetchall()
+    }
     assert close(v[2025], 8230.6e6) and close(v[2026], 8964.0e6)
     assert close(v[2026] / v[2025] - 1, 0.089, 0.02)
 
@@ -62,7 +77,11 @@ def test_target_attainment_fy25_documented_difference():
 
 def test_india_q2_bridge():
     b = rows("reconciliation_bridge", filters={"region_code": "IN"}, period=fq_bounds(2026, 2))[0]
-    assert close(b["s3_gross_all_lines"], 12.844e6) and close(b["returns_usd"], 0.194e6, 0.01) and close(b["credits_usd"], 0.741e6, 0.01)
+    assert (
+        close(b["s3_gross_all_lines"], 12.844e6)
+        and close(b["returns_usd"], 0.194e6, 0.01)
+        and close(b["credits_usd"], 0.741e6, 0.01)
+    )
     t = rows("target_achievement", filters={"region_code": "IN"}, period=fq_bounds(2026, 2))[0]
     assert close(t["sales_local"], 1153.2e6) and close(t["target_local"], 1223.6e6) and close(t["attainment"], 0.942, 0.002)
 
@@ -108,14 +127,25 @@ def test_stopped_buying_examples():
 
 def test_in_w01_distributors():
     from warehouse.db import get_con
-    ids = [r[0] for r in get_con().cursor().execute("select distributor_id from distributors where territory_code='IN-W01' order by 1").fetchall()]
+
+    ids = [
+        r[0]
+        for r in get_con()
+        .cursor()
+        .execute("select distributor_id from distributors where territory_code='IN-W01' order by 1")
+        .fetchall()
+    ]
     assert ids == ["D1099", "D1100", "D1101", "D1102", "D1103"]
 
 
 def test_counts():
     from warehouse.db import get_con
+
     c = get_con().cursor()
-    assert c.execute("select count(*) from distributors").fetchone()[0] == 128 and c.execute("select count(*) from dealers").fetchone()[0] == 1028
+    assert (
+        c.execute("select count(*) from distributors").fetchone()[0] == 128
+        and c.execute("select count(*) from dealers").fetchone()[0] == 1028
+    )
     st = dict(c.execute("select status, count(*) from old_bot_usage_log group by 1").fetchall())
     assert st == {"Answered": 5164, "Not understood": 1990, "Error": 1195, "Timeout": 854} and sum(st.values()) == 9203
 
@@ -124,14 +154,22 @@ def test_early_warning_screen_reproduction():
     """Reproduced honestly: AUC and flags are close to, not identical to, the research pass (see NOTES)."""
     import pandas as pd
     from sklearn.metrics import roc_auc_score
+
     from warehouse.db import get_con
+
     g = pd.DataFrame(rows("channel_stock_gap_index", extra={"window_days": 120, "fixed_t": True}, as_of=date(2025, 10, 31)))
     c = get_con().cursor()
-    si = c.execute("select distributor_id, sum(quantity) q from c_si where quantity>0 and order_date between '2025-07-03' and '2025-10-31' group by 1").df()
-    rt = c.execute("select distributor_id, sum(quantity) rq from c_ret where return_date between '2025-11-01' and '2026-05-31' group by 1").df()
+    si = c.execute(
+        "select distributor_id, sum(quantity) q from c_si where quantity>0 and order_date between '2025-07-03' and '2025-10-31' group by 1"
+    ).df()
+    rt = c.execute(
+        "select distributor_id, sum(quantity) rq from c_ret where return_date between '2025-11-01' and '2026-05-31' group by 1"
+    ).df()
     d = g.merge(si, on="distributor_id", how="left").merge(rt, on="distributor_id", how="left").fillna({"rq": 0})
     d["bad"] = d.rq / d.q > 0.05
     d = d[d.gap_index.notna() & d.q.notna()]
     flagged = d[d.gap_index >= 1.5]
     assert 0.74 <= roc_auc_score(d.bad, d.gap_index) <= 0.82
-    assert 15 <= len(flagged) <= 18 and flagged.bad.sum() == 11 and d.bad.sum() == 28 and (flagged.region_code == "BR").sum() == 11
+    assert (
+        15 <= len(flagged) <= 18 and flagged.bad.sum() == 11 and d.bad.sum() == 28 and (flagged.region_code == "BR").sum() == 11
+    )

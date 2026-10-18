@@ -8,16 +8,23 @@ def one(sql):
 
 
 def test_duplicates_removed():
-    assert one("select count(*) from sell_in_orders") == 17302 and one("select count(distinct line_id) from sell_in_orders") == 17047
+    assert (
+        one("select count(*) from sell_in_orders") == 17302 and one("select count(distinct line_id) from sell_in_orders") == 17047
+    )
     assert one("select count(*) from c_si") == 17047 and one("select count(*) from c_ret") == 1000
     assert one("select count(*) from returns") == 1020
     assert one("select count(*) from schemes_and_credits") == one("select count(*) from c_cr")
 
 
 def test_territory_from_master():
-    legacy = one("select count(*) from sell_in_orders s join distributors d using (distributor_id) where s.territory_code <> d.territory_code")
+    legacy = one(
+        "select count(*) from sell_in_orders s join distributors d using (distributor_id) where s.territory_code <> d.territory_code"
+    )
     assert legacy > 1000  # ~7.9% rows carry old or miscased codes in the raw data
-    assert one("select count(*) from c_si s join distributors d using (distributor_id) where s.territory_code <> d.territory_code") == 0
+    assert (
+        one("select count(*) from c_si s join distributors d using (distributor_id) where s.territory_code <> d.territory_code")
+        == 0
+    )
     assert one("select count(*) from c_si where region_code is null") == 0
 
 
@@ -44,7 +51,9 @@ def test_orphan_returns_kept():
 
 
 def test_freshness_view():
-    br = c.execute("select last_ok_date::VARCHAR, stale from freshness where table_name='sell_in_orders' and region='BR'").fetchone()
+    br = c.execute(
+        "select last_ok_date::VARCHAR, stale from freshness where table_name='sell_in_orders' and region='BR'"
+    ).fetchone()
     assert br == ("2026-09-21", True)
     assert one("select stale from freshness where table_name='sell_in_orders' and region='EU'") is False
     assert one("select last_ok_date::VARCHAR from freshness where table_name='receivables_aging' and region='BR'") == "2026-07-31"

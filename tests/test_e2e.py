@@ -1,7 +1,9 @@
 """The six hero scenarios, end to end through the HTTP API."""
+
 from fastapi.testclient import TestClient
-from app.main import app
+
 from agent.claim_check import check
+from app.main import app
 
 c = TestClient(app)
 
@@ -60,7 +62,12 @@ def test_6_abstentions():
 
 
 def test_headlines_pass_claim_check():
-    for u, q in [("U002", "total company sales this year"), ("U002", "return rate by sub-region"), ("U005", "target achievement"), ("U042", "pending credit notes")]:
+    for u, q in [
+        ("U002", "total company sales this year"),
+        ("U002", "return rate by sub-region"),
+        ("U005", "target achievement"),
+        ("U042", "pending credit notes"),
+    ]:
         p = ask(u, q)
         ok, bad = check(p["headline"], p)
         assert ok, (q, bad)
@@ -70,3 +77,17 @@ def test_ui_assets_and_health():
     assert c.get("/").status_code == 200 and "Sales Analyst" in c.get("/").text
     h = c.get("/api/health").json()
     assert h["non_brazil_failed_loads"] == 0 and 70 < h["brazil_failed_or_skipped_share_since_11_aug_pct"] < 75
+
+
+def test_season_clarification_does_not_loop():
+    """Choosing a season from the clarification buttons must produce an answer, not the same question again."""
+    first = ask("U002", "return rate in India by season")
+    assert first["status"] == "clarify" and len(first["clarify"]["choices"]) == 2
+    for choice in first["clarify"]["choices"]:
+        answered = ask("U002", choice["question"])
+        assert answered["status"] == "answer"
+
+
+def test_top_overdue_list_is_stable_when_values_tie():
+    runs = [ask("U002", "how much is 90 days overdue in Brazil")["table"]["rows"] for _ in range(3)]
+    assert runs[0] == runs[1] == runs[2]
