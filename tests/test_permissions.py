@@ -2,9 +2,10 @@
 
 import json
 
+import duckdb
 import pytest
 
-from access.policy import load_policy, scoped_session
+from access.policy import UnknownUser, load_policy, scoped_session
 from agent.ask import ask
 from warehouse.db import get_con
 
@@ -94,9 +95,9 @@ def test_kam_assigned_only():
         r[0] for r in get_con().cursor().execute("select distributor_id from distributors where kam_user_id='U083'").fetchall()
     }
     assert ids and ids <= mine
-    with pytest.raises(Exception):
+    with pytest.raises(duckdb.CatalogException):
         s.execute("select * from tg")  # no targets view for a KAM
-    with pytest.raises(Exception):
+    with pytest.raises(duckdb.CatalogException):
         s.execute("select * from sc")
 
 
@@ -105,7 +106,7 @@ def test_agronomist_columns_and_domains():
     cols = {r[0] for r in s.execute("describe si").fetchall()}
     assert not ({"amt_local", "amt_usd", "unit_price_local", "discount_pct"} & cols) and "quantity" in cols
     for v in ("ag", "cr", "ret", "tg"):
-        with pytest.raises(Exception):
+        with pytest.raises(duckdb.CatalogException):
             s.execute(f"select * from {v}")
     assert s.execute("select count(*) from wx").fetchone()[0] > 0
 
@@ -119,7 +120,7 @@ def test_loyalty_pm_scope():
 
 def test_sales_ops_no_receivables():
     s = scoped_session(p("U090"))
-    with pytest.raises(Exception):
+    with pytest.raises(duckdb.CatalogException):
         s.execute("select * from ag")
     assert {r[0] for r in s.execute("select distinct region_code from si").fetchall()} == {"IN"}
 
@@ -128,7 +129,7 @@ def test_cdo_masks_distributors():
     s = scoped_session(p("U001"))
     assert {r[0] for r in s.execute("select distinct distributor_id from si").fetchall()} == {"(aggregate only)"}
     assert {r[0] for r in s.execute("select distinct distributor_id from cr").fetchall()} == {"(aggregate only)"}
-    with pytest.raises(Exception):
+    with pytest.raises(duckdb.CatalogException):
         s.execute("select * from ag")
 
 
@@ -235,7 +236,7 @@ def test_quantities_only_roles_get_packs():
 
 
 def test_unknown_user():
-    with pytest.raises(Exception):
+    with pytest.raises(UnknownUser):
         ask("U9999", "sales")
 
 
@@ -243,5 +244,5 @@ def test_audit_log_records_scope():
     ask("U042", "pending credit notes")
     from warehouse.db import ROOT
 
-    last = [json.loads(l) for l in (ROOT / ".cache" / "audit.jsonl").read_text().splitlines()[-5:]]
+    last = [json.loads(line) for line in (ROOT / ".cache" / "audit.jsonl").read_text().splitlines()[-5:]]
     assert any(e["scope"] == "IN-W01" and e["user"] == "U042" for e in last)

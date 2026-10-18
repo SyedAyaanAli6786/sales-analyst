@@ -35,8 +35,8 @@ def test_negative_lines():
 
 
 def test_currency_from_transaction():
-    assert set(r[0] for r in c.execute("select distinct currency from c_si where territory_code='EU-UK1'").fetchall()) == {"GBP"}
-    assert set(r[0] for r in c.execute("select distinct currency from c_si where territory_code='NA-K01'").fetchall()) == {"CAD"}
+    assert {r[0] for r in c.execute("select distinct currency from c_si where territory_code='EU-UK1'").fetchall()} == {"GBP"}
+    assert {r[0] for r in c.execute("select distinct currency from c_si where territory_code='NA-K01'").fetchall()} == {"CAD"}
     assert one("select count(distinct currency) from c_si") == 6
 
 

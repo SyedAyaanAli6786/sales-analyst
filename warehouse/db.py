@@ -1,6 +1,8 @@
 """Warehouse bootstrap: working copy of the extract plus the clean views."""
+
 import shutil
 from pathlib import Path
+
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent

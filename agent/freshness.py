@@ -1,4 +1,6 @@
-"""Freshness gate. Reads table_load_log (via the freshness view) before every answer."""
+"""Freshness gate. Reads table_load_log (via the freshness view) before every answer and says what is stale and why."""
+
+from __future__ import annotations
 
 from agent.fmt import d
 from metrics.periods import TODAY
@@ -13,108 +15,131 @@ DOMAIN_TABLE = {
     "weather": "weather_weekly",
 }
 BR_BANNER = "Brazil data ends 21 Sep 2026 (loads failing since 11 Aug). Figures for September are incomplete."
+RECEIVABLES = "receivables_aging"  # snapshot table: month-end, so judged on its own, not by the load log
+SNAPSHOT_END = "2026-08-31"
+SNAPSHOT_TEXT = "Snapshot 31 Aug 2026 (September runs after close)"
+COVERED_TEXT = "Period is covered by data loaded before the failures."
 
 
-def _br_receivables_identical():
-    c = get_con().cursor()
-    r = c.execute("""select count(*) filter (where a.total_outstanding_local = j.total_outstanding_local and a.overdue_90_plus_local = j.overdue_90_plus_local), count(*)
+def _brazil_receivables_identical_to_july() -> tuple:
+    """(Brazil distributors whose 31 Aug receivables equal 31 Jul, Brazil distributors compared)."""
+    return (
+        get_con()
+        .cursor()
+        .execute(
+            """select count(*) filter (where a.total_outstanding_local = j.total_outstanding_local and a.overdue_90_plus_local = j.overdue_90_plus_local), count(*)
         from receivables_aging a join receivables_aging j on j.distributor_id = a.distributor_id and j.snapshot_date = DATE '2026-07-31'
         join distributors d on d.distributor_id = a.distributor_id join territories t on t.territory_code = d.territory_code
-        where a.snapshot_date = DATE '2026-08-31' and t.region_code = 'BR'""").fetchone()
-    return r
+        where a.snapshot_date = DATE '2026-08-31' and t.region_code = 'BR'"""
+        )
+        .fetchone()
+    )
 
 
-def check(regions, domains, period_end=None):
-    c = get_con().cursor()
-    out, warnings = [], []
-    tables = sorted({DOMAIN_TABLE[x] for x in domains if x in DOMAIN_TABLE})
-    for t in tables:
-        regs = ["GLOBAL"] if t == "weather_weekly" else regions
-        for rg in regs:
-            row = c.execute(
-                "select last_ok_date, last_status, bad_share_30d, stale, first_bad_at from freshness where table_name=? and region=?",
-                [t, rg],
+def _receivables_item(region: str, last_ok_date) -> tuple:
+    """(item, warning or None). Brazil receivables carry a provenance doubt: the log and the table disagree."""
+    note = ""
+    if region == "BR":
+        same, total = _brazil_receivables_identical_to_july()
+        note = (
+            f"Provenance doubt: the load log says the last successful Brazil receivables load reached {d(last_ok_date)}, "
+            f"yet the table holds a 31 Aug snapshot; {same} of {total} Brazil distributors are identical to July."
+        )
+    item = {
+        "region": region,
+        "table": RECEIVABLES,
+        "data_end": SNAPSHOT_END,
+        "stale": region == "BR",
+        "text": SNAPSHOT_TEXT,
+        "note": note,
+    }
+    return item, (note or None)
+
+
+def _stale_message(region: str, stale: bool, last_ok_date) -> str:
+    if stale and region == "BR":
+        return "Brazil loads failing since 11 Aug (schema mismatch or upstream extract not ready)."
+    return f"Last successful load reached {d(last_ok_date)}." if stale else ""
+
+
+def _items(cursor, regions: list, domains: list) -> tuple:
+    """One freshness item per (table, region) the answer reads, plus warnings raised while building them."""
+    items, warnings = [], []
+    for table in sorted({DOMAIN_TABLE[x] for x in domains if x in DOMAIN_TABLE}):
+        for region in ["GLOBAL"] if table == "weather_weekly" else regions:
+            row = cursor.execute(
+                "select last_ok_date, bad_share_30d, stale from freshness where table_name=? and region=?", [table, region]
             ).fetchone()
             if not row:
                 continue
-            ok, status, share, stale, first_bad = row
-            note = ""
-            if t == "receivables_aging":
-                stale = rg == "BR"
-                ok_txt = "Snapshot 31 Aug 2026 (September runs after close)"
-                if rg == "BR":
-                    same, tot = _br_receivables_identical()
-                    note = (
-                        f"Provenance doubt: the load log says the last successful Brazil receivables load reached {d(ok)}, yet the table holds a 31 Aug snapshot; "
-                        f"{same} of {tot} Brazil distributors are identical to July."
-                    )
-                    warnings.append(note)
-                out.append({"region": rg, "table": t, "data_end": "2026-08-31", "stale": stale, "text": ok_txt, "note": note})
+            last_ok_date, bad_share, stale = row
+            if table == RECEIVABLES:
+                item, warning = _receivables_item(region, last_ok_date)
+                items.append(item)
+                warnings += [warning] if warning else []
                 continue
-            if stale and rg == "BR":
-                msg = "Brazil loads failing since 11 Aug (schema mismatch or upstream extract not ready)."
-            elif stale:
-                msg = f"Last successful load reached {d(ok)}."
-            else:
-                msg = ""
-            out.append(
-                {
-                    "region": rg,
-                    "table": t,
-                    "data_end": str(ok),
-                    "stale": bool(stale),
-                    "text": msg,
-                    "note": note,
-                    "bad_share_30d": share,
-                }
-            )
+            items.append({
+                "region": region, "table": table, "data_end": str(last_ok_date), "stale": bool(stale),
+                "text": _stale_message(region, stale, last_ok_date), "note": "", "bad_share_30d": bad_share,
+            })  # fmt: skip
+    return items, warnings
+
+
+def check(regions: list, domains: list, period_end=None) -> dict:
+    """Freshness of every table the answer reads, with warnings to show. `period_end` makes the gate period-aware:
+    a closed period that ends before the last good load is not affected by the failing loads."""
+    items, warnings = _items(get_con().cursor(), regions, domains)
     if period_end is not None:
-        # a closed period that ends before the last good load is not affected by the failing loads
-        for x in out:
-            if x["table"] != "receivables_aging" and x["stale"] and str(period_end) <= x["data_end"]:
-                x["stale"] = False
-                x["text"] = "Period is covered by data loaded before the failures."
-    if "BR" in regions and any(x["region"] == "BR" and x["table"] != "receivables_aging" and x["stale"] for x in out):
+        for x in items:
+            if x["table"] != RECEIVABLES and x["stale"] and str(period_end) <= x["data_end"]:
+                x["stale"], x["text"] = False, COVERED_TEXT
+    stale_loads = [x for x in items if x["stale"] and x["table"] != RECEIVABLES]
+    if "BR" in regions and any(x["region"] == "BR" for x in stale_loads):
         warnings.insert(0, BR_BANNER)
-    other = [x for x in out if x["stale"] and x["region"] not in ("BR",) and x["table"] != "receivables_aging"]
-    for x in other:
-        warnings.append(f"{x['region']} {x['table']}: {x['text']}")
-    return {"items": out, "warnings": warnings, "as_of": str(TODAY)}
+    warnings += [f"{x['region']} {x['table']}: {x['text']}" for x in stale_loads if x["region"] != "BR"]
+    return {"items": items, "warnings": warnings, "as_of": str(TODAY)}
 
 
-def health():
+def _rows(cursor, sql: str, keys: list) -> list:
+    return [dict(zip(keys, r, strict=True)) for r in cursor.execute(sql).fetchall()]
+
+
+def health() -> dict:
+    """Load-log summary for the health page: staleness per table, failures per region, and the Brazil failure window."""
     c = get_con().cursor()
-    f = c.execute(
-        "select table_name, region, last_ok_date, last_status, bad_loads, loads, bad_share_30d, stale, first_bad_at from freshness order by 1,2"
+    freshness_rows = _rows(
+        c,
+        "select table_name, region, last_ok_date, last_status, bad_loads, loads, bad_share_30d, stale, first_bad_at from freshness order by 1,2",
+        ["table", "region", "last_ok_date", "last_status", "bad_loads", "loads", "bad_share", "stale", "first_bad_at"],
+    )
+    for r in freshness_rows:
+        for key in ("last_ok_date", "first_bad_at"):
+            r[key] = str(r[key]) if r[key] is not None else None
+    failures = c.execute(
+        "select region, status, count(*) n from table_load_log where status <> 'Success' group by 1,2 order by 3 desc"
     ).fetchall()
-    cols = ["table", "region", "last_ok_date", "last_status", "bad_loads", "loads", "bad_share", "stale", "first_bad_at"]
-    fresh = [dict(zip(cols, r)) for r in f]
-    for r in fresh:
-        for k in ("last_ok_date", "first_bad_at"):
-            r[k] = str(r[k]) if r[k] is not None else None
-    fails = c.execute(
-        """select region, status, count(*) n from table_load_log where status <> 'Success' group by 1,2 order by 3 desc"""
-    ).fetchall()
-    br_share = c.execute(
-        """select round(100.0 * count(*) filter (where status <> 'Success') / count(*), 1) from table_load_log where region = 'BR' and load_started_at >= TIMESTAMP '2026-08-11'"""
+    brazil_share = c.execute(
+        "select round(100.0 * count(*) filter (where status <> 'Success') / count(*), 1) from table_load_log "
+        "where region = 'BR' and load_started_at >= TIMESTAMP '2026-08-11'"
     ).fetchone()[0]
-    other = c.execute(
+    non_brazil = c.execute(
         "select count(*) from table_load_log where region not in ('BR','GLOBAL') and status <> 'Success'"
     ).fetchone()[0]
-    recent = c.execute(
-        """select load_id, table_name, region, load_started_at::VARCHAR, status, max_business_date::VARCHAR from table_load_log where status <> 'Success' order by load_started_at desc limit 25"""
-    ).fetchall()
-    first = c.execute(
+    first_failure = c.execute(
         "select min(load_started_at)::VARCHAR from table_load_log where region='BR' and status <> 'Success'"
     ).fetchone()[0]
+    recent = _rows(
+        c,
+        "select load_id, table_name, region, load_started_at::VARCHAR, status, max_business_date::VARCHAR from table_load_log "
+        "where status <> 'Success' order by load_started_at desc limit 25",
+        ["load_id", "table", "region", "started", "status", "max_business_date"],
+    )
     return {
-        "freshness": fresh,
-        "failures_by_region": [{"region": a, "status": b, "n": n} for a, b, n in fails],
-        "brazil_failed_or_skipped_share_since_11_aug_pct": br_share,
-        "non_brazil_failed_loads": other,
-        "first_brazil_failure": first,
-        "recent_failures": [
-            dict(zip(["load_id", "table", "region", "started", "status", "max_business_date"], r)) for r in recent
-        ],
+        "freshness": freshness_rows,
+        "failures_by_region": [{"region": region, "status": status, "n": n} for region, status, n in failures],
+        "brazil_failed_or_skipped_share_since_11_aug_pct": brazil_share,
+        "non_brazil_failed_loads": non_brazil,
+        "first_brazil_failure": first_failure,
+        "recent_failures": recent,
         "banner": BR_BANNER,
     }

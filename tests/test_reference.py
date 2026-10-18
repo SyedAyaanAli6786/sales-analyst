@@ -121,7 +121,7 @@ def test_credit_lag_and_pending():
 def test_stopped_buying_examples():
     ids = {x["distributor_id"]: str(x["last_order_date"]) for x in rows("stopped_buying")}
     assert ids["D1063"] == "2025-10-23" and ids["D1056"] == "2026-02-28" and ids["D1099"] == "2025-12-21"
-    eu = [x for x in rows("stopped_buying", filters={"region_code": "EU"})]
+    eu = rows("stopped_buying", filters={"region_code": "EU"})
     assert {x["distributor_id"] for x in eu} == {"D1063", "D1056"}
 
 

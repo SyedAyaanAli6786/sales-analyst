@@ -17,7 +17,7 @@
    669530514.5990665,
    603950751.1778525
   ],
-  "query": "@gold(\"M01\", kind=\"number\", values=[(\"Gross invoiced, Finance\", \"usd\"), (\"^Net sales, Finance$\", \"usd\")], both=True, needs_warning=True)\ndef _():\n    return [fin_gross(2026), fin_net(2026)]\n"
+  "query": "@gold(\n    \"M01\",\n    kind=\"number\",\n    values=[(\"Gross invoiced, Finance\", \"usd\"), (\"^Net sales, Finance$\", \"usd\")],\n    both=True,\n    needs_warning=True,\n)\ndef _():\n    return [fin_gross(2026), fin_net(2026)]\n"
  },
  "M02": {
   "kind": "number",
@@ -37,7 +37,7 @@
    638121426.2419047,
    596662270.0363102
   ],
-  "query": "@gold(\"M02\", kind=\"number\", values=[(\"Gross invoiced, Finance\", \"usd\"), (\"^Net sales, Finance$\", \"usd\")], both=True, needs_warning=False)\ndef _():\n    return [fin_gross(2025), fin_net(2025)]\n"
+  "query": "@gold(\n    \"M02\",\n    kind=\"number\",\n    values=[(\"Gross invoiced, Finance\", \"usd\"), (\"^Net sales, Finance$\", \"usd\")],\n    both=True,\n    needs_warning=False,\n)\ndef _():\n    return [fin_gross(2025), fin_net(2025)]\n"
  },
  "M03": {
   "kind": "number",
@@ -152,7 +152,7 @@
    0.1389394215258668,
    0.1931545752593851
   ],
-  "query": "@gold(\"M10\", kind=\"number\", values=[(\"Return rate, Finance\", \"pct\"), (\"Return rate, Sales Ops\", \"pct\")], both=True, needs_warning=True)\ndef _():\n    return [fin_rate(2026, sub_region=\"BR-South\"), ops_rate(pd.Timestamp(\"2025-07-01\"), pd.Timestamp(\"2025-10-31\"), sub_region=\"BR-South\")]\n"
+  "query": "@gold(\n    \"M10\",\n    kind=\"number\",\n    values=[(\"Return rate, Finance\", \"pct\"), (\"Return rate, Sales Ops\", \"pct\")],\n    both=True,\n    needs_warning=True,\n)\ndef _():\n    return [\n        fin_rate(2026, sub_region=\"BR-South\"),\n        ops_rate(pd.Timestamp(\"2025-07-01\"), pd.Timestamp(\"2025-10-31\"), sub_region=\"BR-South\"),\n    ]\n"
  },
  "M11": {
   "kind": "number",
@@ -335,7 +335,7 @@
    "overdue.total_usd": 625324.1802470079,
    "credits.over_30": 4.0
   },
-  "query": "@gold(\"D04\", kind=\"brief\", fields={\"credits.n\": \"count\", \"overdue.total_usd\": \"usd\", \"credits.over_30\": \"count\"})\ndef _():\n    p = cr[(cr.status == \"Accrued\") & (cr.distributor_id == \"D1100\")]\n    return {\"credits.n\": len(p), \"overdue.total_usd\": snap_usd(overdue_cols(), distributor_id=\"D1100\"), \"credits.over_30\": int(((pd.Timestamp(\"2026-09-30\") - p.accrual_date).dt.days > 30).sum())}\n"
+  "query": "@gold(\"D04\", kind=\"brief\", fields={\"credits.n\": \"count\", \"overdue.total_usd\": \"usd\", \"credits.over_30\": \"count\"})\ndef _():\n    p = cr[(cr.status == \"Accrued\") & (cr.distributor_id == \"D1100\")]\n    return {\n        \"credits.n\": len(p),\n        \"overdue.total_usd\": snap_usd(overdue_cols(), distributor_id=\"D1100\"),\n        \"credits.over_30\": int(((pd.Timestamp(\"2026-09-30\") - p.accrual_date).dt.days > 30).sum()),\n    }\n"
  },
  "D05": {
   "kind": "brief",
@@ -367,7 +367,7 @@
    "D1112",
    "D1114"
   ],
-  "query": "@gold(\"D07\", kind=\"set\")\ndef _():\n    x = si[(FY(si.invoice_date) == 2026) & (si.region_code == \"IN\")].groupby(\"distributor_id\").usd.sum().sort_values(ascending=False)\n    return sorted(x.index[:5])\n"
+  "query": "@gold(\"D07\", kind=\"set\")\ndef _():\n    x = (\n        si[(FY(si.invoice_date) == 2026) & (si.region_code == \"IN\")]\n        .groupby(\"distributor_id\")\n        .usd.sum()\n        .sort_values(ascending=False)\n    )\n    return sorted(x.index[:5])\n"
  },
  "D08": {
   "kind": "number",
