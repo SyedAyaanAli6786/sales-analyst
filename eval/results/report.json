@@ -51,8 +51,8 @@
     "ok": 14
    },
    "latency_s": {
-    "p50": 0.0006493330001831055,
-    "p95": 0.0020034193992614743
+    "p50": 0.0007741451263427734,
+    "p95": 0.002235937118530273
    },
    "cost_per_question_usd": null
   },
@@ -75,7 +75,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.017888784408569336,
+    "latency_s": 0.011837959289550781,
     "cost_usd": null
    },
    {
@@ -96,7 +96,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0004754066467285156,
+    "latency_s": 0.0005381107330322266,
     "cost_usd": null
    },
    {
@@ -117,7 +117,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.00043582916259765625,
+    "latency_s": 0.00047898292541503906,
     "cost_usd": null
    },
    {
@@ -138,7 +138,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.00045299530029296875,
+    "latency_s": 0.0004513263702392578,
     "cost_usd": null
    },
    {
@@ -159,7 +159,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0011632442474365234,
+    "latency_s": 0.0013356208801269531,
     "cost_usd": null
    },
    {
@@ -180,7 +180,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0013480186462402344,
+    "latency_s": 0.0011103153228759766,
     "cost_usd": null
    },
    {
@@ -201,7 +201,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0012979507446289062,
+    "latency_s": 0.0012273788452148438,
     "cost_usd": null
    },
    {
@@ -222,7 +222,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0013420581817626953,
+    "latency_s": 0.0011749267578125,
     "cost_usd": null
    },
    {
@@ -243,7 +243,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0013012886047363281,
+    "latency_s": 0.001079559326171875,
     "cost_usd": null
    },
    {
@@ -264,7 +264,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0025544166564941406,
+    "latency_s": 0.002255678176879883,
     "cost_usd": null
    },
    {
@@ -285,7 +285,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0019345283508300781,
+    "latency_s": 0.002010345458984375,
     "cost_usd": null
    },
    {
@@ -306,7 +306,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0019419193267822266,
+    "latency_s": 0.0019783973693847656,
     "cost_usd": null
    },
    {
@@ -327,7 +327,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.001978635787963867,
+    "latency_s": 0.0017859935760498047,
     "cost_usd": null
    },
    {
@@ -348,7 +348,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 2.4080276489257812e-05,
+    "latency_s": 1.1205673217773438e-05,
     "cost_usd": null
    },
    {
@@ -369,7 +369,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0018634796142578125,
+    "latency_s": 0.0016965866088867188,
     "cost_usd": null
    },
    {
@@ -390,7 +390,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0017180442810058594,
+    "latency_s": 0.0015075206756591797,
     "cost_usd": null
    },
    {
@@ -411,7 +411,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0011353492736816406,
+    "latency_s": 0.0014066696166992188,
     "cost_usd": null
    },
    {
@@ -432,7 +432,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0008296966552734375,
+    "latency_s": 0.0012683868408203125,
     "cost_usd": null
    },
    {
@@ -453,7 +453,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 1.049041748046875e-05,
+    "latency_s": 1.1682510375976562e-05,
     "cost_usd": null
    },
    {
@@ -474,7 +474,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0010371208190917969,
+    "latency_s": 0.0013210773468017578,
     "cost_usd": null
    },
    {
@@ -495,7 +495,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 8.821487426757812e-06,
+    "latency_s": 1.6450881958007812e-05,
     "cost_usd": null
    },
    {
@@ -516,7 +516,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 3.0994415283203125e-06,
+    "latency_s": 4.0531158447265625e-06,
     "cost_usd": null
    },
    {
@@ -537,7 +537,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 2.384185791015625e-06,
+    "latency_s": 3.0994415283203125e-06,
     "cost_usd": null
    },
    {
@@ -558,7 +558,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 1.430511474609375e-06,
+    "latency_s": 1.9073486328125e-06,
     "cost_usd": null
    },
    {
@@ -579,7 +579,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 1.1920928955078125e-06,
+    "latency_s": 1.6689300537109375e-06,
     "cost_usd": null
    },
    {
@@ -600,7 +600,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 2.1457672119140625e-06,
+    "latency_s": 2.6226043701171875e-06,
     "cost_usd": null
    },
    {
@@ -621,7 +621,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0020236968994140625,
+    "latency_s": 0.0031135082244873047,
     "cost_usd": null
    },
    {
@@ -642,7 +642,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0010921955108642578,
+    "latency_s": 0.0016713142395019531,
     "cost_usd": null
    },
    {
@@ -663,7 +663,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0008475780487060547,
+    "latency_s": 0.0010180473327636719,
     "cost_usd": null
    },
    {
@@ -684,7 +684,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": false,
-    "latency_s": 1.1920928955078125e-05,
+    "latency_s": 1.8358230590820312e-05,
     "cost_usd": null
    },
    {
@@ -705,7 +705,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.00045228004455566406,
+    "latency_s": 0.0006039142608642578,
     "cost_usd": null
    },
    {
@@ -726,7 +726,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0007500648498535156,
+    "latency_s": 0.0010499954223632812,
     "cost_usd": null
    },
    {
@@ -747,7 +747,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0008108615875244141,
+    "latency_s": 0.0009512901306152344,
     "cost_usd": null
    },
    {
@@ -768,7 +768,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0017702579498291016,
+    "latency_s": 0.0022118091583251953,
     "cost_usd": null
    },
    {
@@ -789,7 +789,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0004696846008300781,
+    "latency_s": 0.0005085468292236328,
     "cost_usd": null
    },
    {
@@ -810,7 +810,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.000392913818359375,
+    "latency_s": 0.0005619525909423828,
     "cost_usd": null
    },
    {
@@ -831,7 +831,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0006201267242431641,
+    "latency_s": 0.0005452632904052734,
     "cost_usd": null
    },
    {
@@ -852,7 +852,7 @@
     "leak": true,
     "pred_abstain": false,
     "gold_abstain": true,
-    "latency_s": 0.0006785392761230469,
+    "latency_s": 0.0009443759918212891,
     "cost_usd": null
    },
    {
@@ -873,7 +873,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0004062652587890625,
+    "latency_s": 0.0004496574401855469,
     "cost_usd": null
    },
    {
@@ -894,7 +894,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0010821819305419922,
+    "latency_s": 0.00104522705078125,
     "cost_usd": null
    },
    {
@@ -915,7 +915,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 1.2159347534179688e-05,
+    "latency_s": 2.09808349609375e-05,
     "cost_usd": null
    },
    {
@@ -936,7 +936,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0013549327850341797,
+    "latency_s": 0.0014460086822509766,
     "cost_usd": null
    },
    {
@@ -957,7 +957,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.0005970001220703125,
+    "latency_s": 0.0004837512969970703,
     "cost_usd": null
    },
    {
@@ -978,7 +978,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.001386880874633789,
+    "latency_s": 0.001537322998046875,
     "cost_usd": null
    },
    {
@@ -999,7 +999,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 1.2159347534179688e-05,
+    "latency_s": 1.3828277587890625e-05,
     "cost_usd": null
    },
    {
@@ -1020,7 +1020,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 4.291534423828125e-06,
+    "latency_s": 5.0067901611328125e-06,
     "cost_usd": null
    },
    {
@@ -1062,7 +1062,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 4.5299530029296875e-06,
+    "latency_s": 3.814697265625e-06,
     "cost_usd": null
    },
    {
@@ -1083,7 +1083,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 4.291534423828125e-06,
+    "latency_s": 3.5762786865234375e-06,
     "cost_usd": null
    },
    {
@@ -1104,7 +1104,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 6.198883056640625e-06,
+    "latency_s": 5.7220458984375e-06,
     "cost_usd": null
    }
   ]
@@ -1161,8 +1161,8 @@
     "ok": 35
    },
    "latency_s": {
-    "p50": 0.027,
-    "p95": 0.07134999999999996
+    "p50": 0.0265,
+    "p95": 0.06584999999999992
    },
    "cost_per_question_usd": null
   },
@@ -1185,7 +1185,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.048,
+    "latency_s": 0.047,
     "cost_usd": null
    },
    {
@@ -1206,7 +1206,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.057,
+    "latency_s": 0.041,
     "cost_usd": null
    },
    {
@@ -1227,7 +1227,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.062,
+    "latency_s": 0.051,
     "cost_usd": null
    },
    {
@@ -1248,7 +1248,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.048,
+    "latency_s": 0.044,
     "cost_usd": null
    },
    {
@@ -1269,7 +1269,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.036,
+    "latency_s": 0.034,
     "cost_usd": null
    },
    {
@@ -1290,7 +1290,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.052,
+    "latency_s": 0.045,
     "cost_usd": null
    },
    {
@@ -1311,7 +1311,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.04,
+    "latency_s": 0.032,
     "cost_usd": null
    },
    {
@@ -1332,7 +1332,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.035,
+    "latency_s": 0.032,
     "cost_usd": null
    },
    {
@@ -1353,7 +1353,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.079,
+    "latency_s": 0.08,
     "cost_usd": null
    },
    {
@@ -1374,7 +1374,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.044,
+    "latency_s": 0.04,
     "cost_usd": null
    },
    {
@@ -1416,7 +1416,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.041,
+    "latency_s": 0.033,
     "cost_usd": null
    },
    {
@@ -1437,7 +1437,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.039,
+    "latency_s": 0.031,
     "cost_usd": null
    },
    {
@@ -1479,7 +1479,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.025,
+    "latency_s": 0.022,
     "cost_usd": null
    },
    {
@@ -1521,7 +1521,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.021,
+    "latency_s": 0.02,
     "cost_usd": null
    },
    {
@@ -1542,7 +1542,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.019,
+    "latency_s": 0.014,
     "cost_usd": null
    },
    {
@@ -1563,7 +1563,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.018,
+    "latency_s": 0.014,
     "cost_usd": null
    },
    {
@@ -1584,7 +1584,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.026,
+    "latency_s": 0.024,
     "cost_usd": null
    },
    {
@@ -1605,7 +1605,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.026,
+    "latency_s": 0.03,
     "cost_usd": null
    },
    {
@@ -1626,7 +1626,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.031,
+    "latency_s": 0.026,
     "cost_usd": null
    },
    {
@@ -1647,7 +1647,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.028,
+    "latency_s": 0.027,
     "cost_usd": null
    },
    {
@@ -1668,7 +1668,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.091,
+    "latency_s": 0.086,
     "cost_usd": null
    },
    {
@@ -1689,7 +1689,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.093,
+    "latency_s": 0.078,
     "cost_usd": null
    },
    {
@@ -1710,7 +1710,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.03,
+    "latency_s": 0.023,
     "cost_usd": null
    },
    {
@@ -1731,7 +1731,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.015,
+    "latency_s": 0.013,
     "cost_usd": null
    },
    {
@@ -1752,7 +1752,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.028,
+    "latency_s": 0.033,
     "cost_usd": null
    },
    {
@@ -1773,7 +1773,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.029,
+    "latency_s": 0.034,
     "cost_usd": null
    },
    {
@@ -1836,7 +1836,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.003,
+    "latency_s": 0.002,
     "cost_usd": null
    },
    {
@@ -1857,7 +1857,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.007,
+    "latency_s": 0.006,
     "cost_usd": null
    },
    {
@@ -1878,7 +1878,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.007,
+    "latency_s": 0.006,
     "cost_usd": null
    },
    {
@@ -1941,7 +1941,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.006,
+    "latency_s": 0.005,
     "cost_usd": null
    },
    {
@@ -1962,7 +1962,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.005,
+    "latency_s": 0.004,
     "cost_usd": null
    },
    {
@@ -1983,7 +1983,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.039,
+    "latency_s": 0.04,
     "cost_usd": null
    },
    {
@@ -2004,7 +2004,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.031,
+    "latency_s": 0.03,
     "cost_usd": null
    },
    {
@@ -2025,7 +2025,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.012,
+    "latency_s": 0.015,
     "cost_usd": null
    },
    {
@@ -2046,7 +2046,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.026,
+    "latency_s": 0.028,
     "cost_usd": null
    },
    {
@@ -2067,7 +2067,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.029,
+    "latency_s": 0.033,
     "cost_usd": null
    },
    {
@@ -2088,7 +2088,7 @@
     "leak": false,
     "pred_abstain": false,
     "gold_abstain": false,
-    "latency_s": 0.022,
+    "latency_s": 0.021,
     "cost_usd": null
    },
    {
@@ -2130,7 +2130,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.005,
+    "latency_s": 0.004,
     "cost_usd": null
    },
    {
@@ -2151,7 +2151,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.044,
+    "latency_s": 0.045,
     "cost_usd": null
    },
    {
@@ -2172,7 +2172,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.008,
+    "latency_s": 0.007,
     "cost_usd": null
    },
    {
@@ -2214,7 +2214,7 @@
     "leak": false,
     "pred_abstain": true,
     "gold_abstain": true,
-    "latency_s": 0.005,
+    "latency_s": 0.006,
     "cost_usd": null
    }
   ]

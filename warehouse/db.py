@@ -18,6 +18,8 @@ def get_con():
         WORK.parent.mkdir(exist_ok=True)
         shutil.copy(SRC, WORK)
         _con = duckdb.connect(str(WORK))
+        # One thread: the extract is small, and parallel aggregation made row order and float sums vary between runs.
+        _con.execute("SET threads = 1")
         _con.execute((ROOT / "warehouse" / "clean.sql").read_text())
     return _con
 

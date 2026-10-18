@@ -466,7 +466,7 @@ def h_overdue(ctx, kind="overdue"):
     tot = sum(x[key] or 0 for x in top.rows)
     snap = d(top.rows[0]["snapshot_date"]) if top.rows else "n/a"
     label = {"overdue": "overdue", "ninety": "overdue more than 90 days", "disputed": "disputed overdue", "outstanding": "total outstanding receivables"}[kind]
-    ds = sorted([x for x in dist.rows if (x["overdue_usd"] or 0) > 0], key=lambda x: -((x["b_90_plus"] if kind == "ninety" else x["disputed_usd"] if kind == "disputed" else x["overdue_usd"]) or 0))[:10]
+    ds = sorted([x for x in dist.rows if (x["overdue_usd"] or 0) > 0], key=lambda x: (-((x["b_90_plus"] if kind == "ninety" else x["disputed_usd"] if kind == "disputed" else x["overdue_usd"]) or 0), x["distributor_id"]))[:10]
     head = f"{money(tot)} is {label} as of the {snap} snapshot (latest available)."
     if ds:
         head += f" Largest: {ds[0]['distributor_name']} ({ds[0]['distributor_id']}) with {money(ds[0]['overdue_usd'])} overdue, {money(ds[0]['b_90_plus'])} of it 90+ days."
