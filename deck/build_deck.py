@@ -1,0 +1,126 @@
+"""Builds deck/sales_analyst_deck.pptx (10 slides) and docs/DECK.md (speaker notes) from one source."""
+from pathlib import Path
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Inches, Pt
+
+ROOT = Path(__file__).resolve().parents[1]
+INK, MUTED, ACCENT, BAD, LINE = RGBColor(0x1C, 0x21, 0x1F), RGBColor(0x5B, 0x65, 0x5F), RGBColor(0x1F, 0x6F, 0x5C), RGBColor(0x9B, 0x2C, 0x2C), RGBColor(0xDC, 0xDA, 0xD2)
+
+prs = Presentation()
+prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+blank = prs.slide_layouts[6]
+NOTES = []
+
+
+def tb(s, x, y, w, h, text, size=18, bold=False, color=INK, align=None):
+    box = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = box.text_frame
+    tf.word_wrap = True
+    lines = text if isinstance(text, list) else [text]
+    for i, ln in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.text = ln
+        p.font.size, p.font.bold, p.font.color.rgb = Pt(size), bold, color
+        p.space_after = Pt(6)
+        if align:
+            p.alignment = align
+    return box
+
+
+def slide(title, message, notes):
+    s = prs.slides.add_slide(blank)
+    tb(s, 0.6, 0.35, 12, 0.4, title.upper(), 12, True, ACCENT)
+    tb(s, 0.6, 0.7, 12.1, 1.2, message, 30, True)
+    NOTES.append((title, message, notes))
+    s.notes_slide.notes_text_frame.text = notes
+    return s
+
+
+def bignums(s, items, y=2.6):
+    w = 12.1 / len(items)
+    for i, (n, label) in enumerate(items):
+        tb(s, 0.6 + i * w, y, w - 0.2, 1, n, 44, True, ACCENT)
+        tb(s, 0.6 + i * w, y + 1.0, w - 0.3, 1.2, label, 15, False, MUTED)
+
+
+def table(s, rows, x, y, w, col_w, size=13, h=0.38):
+    t = s.shapes.add_table(len(rows), len(rows[0]), Inches(x), Inches(y), Inches(w), Inches(h * len(rows))).table
+    for j, cw in enumerate(col_w):
+        t.columns[j].width = Inches(cw)
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            c = t.cell(i, j)
+            c.text = str(v)
+            for p in c.text_frame.paragraphs:
+                p.font.size = Pt(size)
+                p.font.bold = i == 0
+    return t
+
+
+# 1
+s = slide("1. The ask and our answer", "Agree with the destination. Disagree with the scope and the sequence.",
+          "The CDO wants an always-on analyst for all of sales: in chat, in meetings, by voice. We agree an analyst is worth building. We disagree with 'ask anything, everywhere' as the first step, because the 2025 bot tried that and failed on data, definitions and permissions. We build one governed analyst over certified metrics and start with two problems: distributor risk and credit visibility, and one trusted number.")
+tb(s, 0.6, 2.4, 5.8, 3.5, ["The ask", "Anything, everywhere: chat, meetings, voice, every question, every role.", "", "Our answer", "One governed analyst. Certified metrics. Permissions in the data layer. A freshness gate. It abstains and routes when it cannot answer safely. First output is a page (pre-visit brief, Monday pack); chat is for follow-up."], 18)
+tb(s, 7.0, 2.4, 5.7, 3.5, ["Two problems first", "1. Distributor risk and credit visibility: overdue, pending credits, stock that will come back, who stopped buying.", "2. One trusted number: gross, net and return rate, each with its definition, and a bridge between Sales Ops and Finance.", "", "Deferred, and said so: forecasting, voice, meeting-join."], 18)
+# 2
+s = slide("2. How planning works today", "Target to plan to review to close, on spreadsheets, notebooks and messaging groups.",
+          "Walk the four boxes left to right. Targets are gross and local. Plans are spreadsheets built from last year and gut feel. Monday call and monthly review run on dashboards plus photos of spreadsheets. Finance closes on a different basis. Quarter end adds a push to close the gap. The knowledge that matters (stock, disputes, dealer sell-out) lives in messaging groups.")
+for i, (h, b) in enumerate([("Target", "Sales Ops sets gross sell-in per territory, quarter and category, in local currency. Incentive pays 90% to 130% of it."), ("Plan", "Territory manager builds a spreadsheet or notebook from last year and feel."),
+                            ("Review", "Monday call and monthly review: a dashboard plus photos of spreadsheets."), ("Close", "Finance reports net sales in USD by invoice date, after month end.")]):
+    tb(s, 0.6 + i * 3.1, 2.5, 2.9, 0.5, h, 24, True, ACCENT)
+    tb(s, 0.6 + i * 3.1, 3.1, 2.9, 2.5, b, 15, False, INK)
+tb(s, 0.6, 5.7, 12, 1, "Quarter end: push orders to close the gap. The distributor takes stock it may return months later.", 16, False, MUTED)
+# 3
+s = slide("3. Where it breaks", "Two correct numbers nobody reconciles, and distributor risk that arrives after the fact.",
+          "Three breaks. The April India argument: Sales Ops was on order date in rupees, Finance on invoice date in dollars after credits; both right, twenty minutes lost with the CEO present. Distributor risk: credit notes late, overdue money found by collections calls, returns invisible until trucks arrive. The old bot made all of it worse by adding rupees to dollars.")
+bignums(s, [("94.2%", "India Q2 FY26 Sales Ops attainment, in the same quarter Finance read India as short"), ("77 days", "India median credit-note lag against a 30-day policy; none issued within 30"), ("$14.45M", "BR-South FY26 returns: 13.9% of gross against about 0.7% the year before")])
+# 4
+s = slide("4. Beliefs vs data", "What stakeholders believe is mostly not what the data shows.",
+          "Read down the table. The pilot growth is the one to dwell on: it reproduces in 2026 with the bot almost unused. For returns, the scans fell and sell-in rose two months before the rain failed. Do not claim a cause: this is a screening signal and weather is a description.")
+table(s, [["Belief", "Data"], ["'Hundreds of users a week'", "Peak 84 in one week; about 10 users in Sep 2026"], ["Pilot territories grew +62% because of the bot", "India+UK +46%, others -47% (2025); +43% / -46% in 2026 with the bot almost unused: kharif season"],
+          ["Sales dashboard '+11%'", "Mixed-currency sum +8.9%; clean USD +1.6% by order date, +4.9% by invoice date"], ["Brazil returns were weather, nobody could see it", "Jul-Oct 2025 sell-in packs +53%, scans -15%, before the rain failed"],
+          ["Credit notes out 'within a month or so'", "India median 77 days; 0% within 30"], ["Brazil ERP 'basically caught up'", "73% of Brazil loads failed or were skipped from 11 Aug; data ends 21 Sep"]], 0.6, 2.2, 12.1, [4.4, 7.7], 14, 0.62)
+# 5
+s = slide("5. Why the old bot failed", "Not the model. Data, definitions, permissions and language.",
+          "Counts are from the usage log (9,203 questions). The old bot ran text to SQL on raw tables under one service account. None of the failures is fixed by a better model or by more agents.")
+bignums(s, [("16%", "non-English questions answered (English 72%)"), ("1 account", "one service account could see everything; scope was filtered in the prompt and did not hold"), ("5,164", "of 9,203 questions answered; 1,990 not understood, 1,195 errors, 854 timeouts")], 2.4)
+tb(s, 0.6, 4.9, 12, 1.8, ["It summed currencies, used gross where people expected net, ignored legacy territory codes and counted 255 duplicate lines.", "About three quarters of questions were ten recurring types (414 distinct strings): a certified layer covers them; an open-ended model is not needed."], 17, False, INK)
+# 6
+s = slide("6. Options compared", "A governed layer with one tool-calling analyst scores highest on what interviewees asked for.",
+          "Scores are my judgement from the interviews, 1 to 5, not measured. The honest trade-off: D covers fewer questions than 'anything', needs the two teams to accept two labelled definitions, and every new question type needs a certified metric.")
+table(s, [["Criterion", "A Dashboards", "B Raw text-to-SQL", "C Multi-agent", "D Governed + briefs"], ["Trusted number", 2, 1, 4, 5], ["Permission safety", 4, 1, 4, 5], ["Field usability", 1, 3, 3, 4], ["Unplanned questions", 1, 4, 4, 3], ["Time to first value", 4, 5, 2, 3], ["Cost to run", 3, 2, 1, 4], ["Maintainability", 2, 1, 2, 4], ["Total of 35", 17, 17, 20, 28]], 0.6, 2.2, 12.1, [3.7, 2.1, 2.3, 1.9, 2.1], 14, 0.44)
+tb(s, 0.6, 6.7, 12, 0.7, "Trade-off: D answers fewer questions than 'anything'. It makes the Sales Ops vs Finance difference visible instead of deciding it.", 14, False, MUTED)
+# 7
+s = slide("7. The chosen design", "One tool-calling agent over certified metrics, with permissions and freshness enforced in code.",
+          "Left to right: the question comes from chat, the page or a voice stub. One agent chooses among eight tools. Tools only compile certified metrics to SQL in code. The scoped session removes rows and columns before any query. The freshness gate reads the load log. The answer is a structured payload; any model phrasing is checked so every number appears in the payload.")
+for i, (h, b) in enumerate([("Ask / Page", "Chat, brief, Monday pack. Mock identity."), ("One agent", "8 tools, max 6 calls. Offline parser or LLM chooses the tool."), ("Certified metrics", "20 metrics, SQL built in code, two definitions side by side."),
+                            ("Scoped views", "Rows filtered, columns stripped per user. No scope, no view."), ("Freshness gate", "Load log read first. Brazil ends 21 Sep."), ("Answer payload", "Number, definition, as-of, scope, caveats, SQL.")]):
+    tb(s, 0.6 + (i % 3) * 4.1, 2.4 + (i // 3) * 2.2, 3.9, 0.5, h, 22, True, ACCENT)
+    tb(s, 0.6 + (i % 3) * 4.1, 2.95 + (i // 3) * 2.2, 3.9, 1.5, b, 15)
+# 8
+s = slide("8. The product", "A page before the visit, a pack on Monday, and chat for follow-up.",
+          "Screenshots are from the running prototype (docs/screens). Left: pre-visit brief for D1100 on a phone (360 px), dark mode. Right: the BR-South Monday pack on a phone. The Ask answer with both definitions and the bridge are in docs/screens.")
+for f, x, h in [("deck-brief-phone.png", 0.6, 4.9), ("deck-pack-phone.png", 2.9, 4.9), ("deck-ask-desktop.png", 5.3, 3.4)]:
+    p = ROOT / "docs" / "screens" / f
+    if p.exists():
+        s.shapes.add_picture(str(p), Inches(x), Inches(2.1), height=Inches(h))
+tb(s, 5.3, 5.7, 7.6, 1.6, ["Brief (phone) and Monday pack (phone): self against self, overdue by bucket with snapshot date, credits against the 30-day policy, copy as message in Hindi, Marathi or Portuguese. Ask (desktop): both definitions, every number opens its SQL."], 13, False, MUTED)
+# 9
+s = slide("9. Proof", "On 50 gold questions: 50 right vs 6, no permission leaks vs 8 of 8.",
+          "Gold answers are computed independently in pandas with a raw-SQL second pass. The old-bot replica gives 25 wrong numbers with no caveat. Be candid: I wrote the questions and fixed five bugs the eval found, so the 50 is a floor on what I tested. A paraphrase probe was 16/20 on its first run. The LLM engine is untested without a key. Baseline times are interview statements; measured latency is the 'after'.")
+bignums(s, [("50 / 50", "governed analyst, offline (old-bot replica: 6 / 50)"), ("0 vs 25", "wrong numbers with no caveat: governed vs old-bot replica"), ("0 / 8", "permission leaks (old-bot replica: 8 / 8)"), ("0.03 s", "median answer time. BI queue today: 8 days for stopped-buying (interview)")], 2.4)
+tb(s, 0.6, 5.2, 12, 1.6, ["Honest limits: same author wrote questions and analyst; paraphrase probe 16/20 on first run; offline parser is rule-based; LLM engine untested.", "Exposures made visible, not benefits realised: BR-South returns $14.45M; India pending credits 93 ($1.33M); Brazil 90+ days $6.27M; 3-point growth swing from the date basis."], 14, False, MUTED)
+# 10
+s = slide("10. Impact, pilot, and what we are not building", "Prove it with matched pairs and the right metrics, not sell-in growth.",
+          "The CDO's plan (half the territories, compare sell-in growth, self-selected) is confounded by season and selection. Propose matched territory pairs inside each sub-region, randomised, difference in differences against the same quarter last year, with a 4-week baseline. Primary metrics are use, BI tickets, dispute days, credit lag and zero incidents. Not growth: incentives pay on gross, so growth invites loading. 'You could have piloted a new coffee machine and shown the same chart.'")
+tb(s, 0.6, 2.3, 6, 4.5, ["Pilot", "Matched pairs inside each sub-region, randomised", "Difference in differences vs same quarter last year", "4-week baseline", "", "Measure", "Repeat weekly use; BI tickets for recurring questions; days to resolve disputes; credit-note lag", "Wrong numbers: target 0. Permission violations: target 0", "Not sell-in growth"], 16)
+tb(s, 7.0, 2.3, 5.7, 4.5, ["Not building (yet)", "Forecasting", "Voice and meeting-join (mocked, documented)", "Recommendations tied to individual performance; no tracking of who followed what; no incentive link", "Free-form SQL", "", "Needs from the client", "Which definition governs incentives; owner of the India credit backlog; confirmation of the Brazil August receivables snapshot"], 16)
+
+prs.save(ROOT / "deck" / "sales_analyst_deck.pptx")
+md = ["# Deck: speaker notes", "", "Ten slides, `deck/sales_analyst_deck.pptx` (rebuild with `make deck`). One message per slide.", ""]
+for i, (t, m, n) in enumerate(NOTES, 1):
+    md += [f"## Slide {t}", "", f"**Message:** {m}", "", n, ""]
+(ROOT / "docs" / "DECK.md").write_text("\n".join(md))
+print("deck built:", len(prs.slides._sldIdLst), "slides")
