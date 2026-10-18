@@ -10,9 +10,10 @@ We agree with the destination (an analyst that answers sales questions in second
 make setup     # venv + dependencies
 make run       # http://127.0.0.1:8000  (no API key needed)
 make eval      # 50 gold questions, old-bot replica vs governed analyst -> eval/results/report.md
+make check     # lint + all tests (run before every commit)
 ```
 
-`make test` runs 114 tests (reference numbers, cleaning rules, 81 permission tests with prompt-injection attempts, six hero scenarios end to end). `make deck` rebuilds `deck/sales_analyst_deck.pptx`. Python 3.10+.
+`make test` runs 183 tests: reference numbers, cleaning rules, 81 permission tests with prompt-injection attempts, six hero scenarios end to end, parsing and API units, the LLM tool loop against a stub client, and a golden-answer check that fails if any of the 70 eval answers changes. `make deck` rebuilds `deck/sales_analyst_deck.pptx`. Python 3.10+. The code layout, invariants and how to add a metric are in `docs/ARCHITECTURE.md`; contributor notes are in `CONTRIBUTING.md`.
 
 ## What to try
 
@@ -40,7 +41,7 @@ Use the "Viewing as" selector (top right) or add `?as=U042` to the URL. Every pe
         region_pack · reconcile · check_freshness · route_to_data_team
                          |   (max 6 calls per question; every call logged: query id, SQL, rows, scope)
                          v
-   metrics/registry.py  ->  SQL compiled in code (no generated SQL reaches the warehouse)
+   metrics/  catalog + builders  ->  SQL compiled in code (no generated SQL reaches the warehouse)
                          |
    access/policy.py     ->  per-request scoped temp views (rows filtered, columns stripped)
                          |
@@ -64,7 +65,7 @@ From `eval/results/report.md` (50 gold questions; gold computed independently in
 | Abstention precision / recall | 7/16 / 7/15 | 15/15 / 15/15 |
 | Latency p50 / p95 | under 0.01 s | 0.03 s / 0.07 s |
 
-Read these candidly. The gold set was written by the same person who built the analyst, and the first run found five real bugs that were fixed (see `docs/BUILD_LOG.md`). A 20-question paraphrase probe scored 16/20 on its first run and 20/20 after four parser fixes, so it is no longer held out. The offline engine is a rule-based parser over about 25 intents; it is not a general language understander. The old bot replica reproduces the documented failure modes, it is not a re-run of the vendor bot. The LLM engine (`agent/llm.py`) was written without an API key and is **untested**.
+Read these candidly. The gold set was written by the same person who built the analyst, and the first run found five real bugs that were fixed (see `docs/BUILD_LOG.md`). A 20-question paraphrase probe scored 16/20 on its first run and 20/20 after four parser fixes, so it is no longer held out. The offline engine is a rule-based parser over about 25 intents; it is not a general language understander. The old bot replica reproduces the documented failure modes, it is not a re-run of the vendor bot. The LLM engine (`agent/llm.py`) was written without an API key and has **never been run against the live API**; its tool loop, refusal handling and numeric claim check are tested with a stub client.
 
 ## What is mocked, and what a real integration needs
 
@@ -80,4 +81,4 @@ Mocked: identity (the client sends a `user_id`; real: SSO mapped to `users_and_r
 - No exploratory SQL, no forecasting, no meeting or voice integration.
 - The UI was checked with headless Chromium at 360 px and in dark mode (no horizontal overflow). It has not had a screen-reader or real-device pass.
 
-Screenshots are in `docs/screens/`. Documents: `docs/NOTES.md` (research, assumptions, open questions), `docs/PILOT.md`, `docs/INTEGRATION.md`, `docs/DECK.md`, `docs/VIDEO_SCRIPT.md`, `docs/BUILD_LOG.md`.
+Screenshots are in `docs/screens/`. Documents: `docs/ARCHITECTURE.md` (code map, invariants, how to extend), `docs/NOTES.md` (research, assumptions, open questions), `docs/PILOT.md`, `docs/INTEGRATION.md`, `docs/DECK.md`, `docs/VIDEO_SCRIPT.md`, `docs/BUILD_LOG.md`.

@@ -29,3 +29,16 @@ Checked headless: no horizontal overflow at 360 px, dark mode renders. Not done:
 ## Phase 6: documents
 README, NOTES, PILOT, INTEGRATION, DECK, VIDEO_SCRIPT, CHAT_HISTORY_README, `deck/sales_analyst_deck.pptx`.
 Still open: native review of translations; a screen-reader pass; running the LLM engine against a real key; confirming the Brazil receivables snapshot with the client.
+
+## Phase 7: code structure (18 Oct)
+Goal: code that is easy to read, change and trust. No change to what the analyst says, except two fixes.
+
+Changed: `metrics/registry.py` (500 lines) became `types`, `sql`, `thresholds`, `data_end`, `catalog`, `access`, `runner` and `builders/{sales,receivables,channel,weather}`, with `registry.py` kept as the one public import. `agent/offline.py` (855 lines) became a package: `parsing`, `intents` (an ordered rule table), `payload`, `engine` and `handlers/{sales,returns,receivables,channel,reporting,abstain}`. The brief and the Monday pack became small section builders over a shared `MetricRecorder`. The API split into `api`, `personas` and `main`; the UI script into ES modules, one per tab. The permission engine lost its dead code and got named scope constants. Business thresholds (30, 90, 120 days, the 1.5 gap flag) moved to `metrics/thresholds.py`. Lint and format with ruff (`make check`).
+
+How it was checked: before touching anything, every eval answer payload (70 questions) plus the main API responses were recorded. After each step they were compared: byte-identical, including the generated SQL, except chart titles (one label style now). The rendered UI was compared across 15 browser flows (identical) and checked at 360 px. The comparison became a permanent test (`tests/golden`, `make golden`).
+
+Fixed along the way: (1) the "which season?" clarification buttons asked the same question again forever; they now resolve to the chosen season. (2) Parallel aggregation made row order and float sums vary between runs, and the top-10 overdue list broke ties arbitrarily; DuckDB now runs single-threaded for the small extract and the list has a stable tie-break. (3) The pack CSV route crashed with a 500 for an unknown user; every route now returns a 404. (4) The UI logged a favicon 404. (5) The brief and the CDO column masking no longer override each other.
+
+Added: 69 tests (183 in total): parsing and intent rules, SQL-helper safety, API behaviour, the LLM tool loop with a stub client, golden answers. `docs/ARCHITECTURE.md` and `CONTRIBUTING.md`.
+
+Still open: native review of translations; a screen-reader pass; running the LLM engine against a real key; confirming the Brazil receivables snapshot with the client.
