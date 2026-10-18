@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 
+from access.policy import Scope
 from metrics.access import check_access
 from metrics.catalog import get
 from metrics.periods import TODAY
@@ -11,7 +12,7 @@ from metrics.sql import ALL_REGIONS
 from metrics.types import Params, QueryFailed, Refusal, Result
 from warehouse.db import get_con
 
-_OWN_SCOPES = ("Own region", "Own sub-region", "Own territory")
+_OWN_SCOPES = Scope.OWN_LEVELS
 
 
 def touched_regions(policy, params: Params) -> list:
