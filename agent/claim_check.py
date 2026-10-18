@@ -1,4 +1,5 @@
 """Numeric claim check: every number in a narrative must appear in the structured payload."""
+
 import re
 
 NUM = re.compile(r"\d[\d,]*\.?\d*")

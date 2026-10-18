@@ -2,7 +2,7 @@
 
 import calendar
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 TODAY = date(2026, 9, 30)  # extract date, never the system clock
 CURRENT_FY = 2026
@@ -39,6 +39,24 @@ def fq_of(d: date) -> int:
 
 def current_quarter() -> Period:
     return fq_bounds(fy_of(TODAY), fq_of(TODAY))
+
+
+def previous_quarter() -> Period:
+    """The fiscal quarter before the one containing TODAY."""
+    fy, q = fy_of(TODAY), fq_of(TODAY)
+    return fq_bounds(fy, q - 1) if q > 1 else fq_bounds(fy - 1, 4)
+
+
+def month_of(d: date) -> Period:
+    return Period(d.replace(day=1), d.replace(day=calendar.monthrange(d.year, d.month)[1]), d.strftime("%b %Y"))
+
+
+def current_month() -> Period:
+    return month_of(TODAY)
+
+
+def previous_month() -> Period:
+    return month_of(TODAY.replace(day=1) - timedelta(days=1))
 
 
 def previous(p: Period) -> Period:

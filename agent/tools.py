@@ -1,13 +1,15 @@
 """Tool set for the single tool-calling analyst. Both engines use the same tools.
 Every call is logged with query id, SQL, row count and the scope applied."""
+
 import json
 import time
-from pathlib import Path
+
+from agent import freshness
+from briefs import distributor as dbrief
+from briefs import pack as pbrief
 from metrics import registry as R
 from metrics.periods import previous
-from metrics.registry import Params, Refusal, QueryFailed
-from agent import freshness
-from briefs import distributor as dbrief, pack as pbrief
+from metrics.registry import Params, QueryFailed, Refusal
 from warehouse.db import ROOT
 
 MAX_CALLS = 6
@@ -25,8 +27,18 @@ class Toolbox:
         self.t0 = time.time()
 
     def _rec(self, tool, args, result=None, qid=None, sql=None, rows=None, err=None):
-        e = {"tool": tool, "args": args, "query_id": qid, "sql": sql, "rows": rows, "scope": self.policy.scope_label(), "user": self.policy.user_id,
-             "role": self.policy.role, "error": err, "ms": int((time.time() - self.t0) * 1000)}
+        e = {
+            "tool": tool,
+            "args": args,
+            "query_id": qid,
+            "sql": sql,
+            "rows": rows,
+            "scope": self.policy.scope_label(),
+            "user": self.policy.user_id,
+            "role": self.policy.role,
+            "error": err,
+            "ms": int((time.time() - self.t0) * 1000),
+        }
         self.log.append(e)
         try:
             AUDIT.parent.mkdir(exist_ok=True)
@@ -58,7 +70,13 @@ class Toolbox:
         except QueryFailed as q:
             self._rec("run_metric", {"metric": metric}, qid=q.qid, sql=q.sql, err="query failed: " + str(q))
             raise
-        self._rec("run_metric", {"metric": metric, **{k: str(v) for k, v in kw.items()}}, qid=res.query_id, sql=res.sql, rows=len(res.rows))
+        self._rec(
+            "run_metric",
+            {"metric": metric, **{k: str(v) for k, v in kw.items()}},
+            qid=res.query_id,
+            sql=res.sql,
+            rows=len(res.rows),
+        )
         return res
 
     def compare_periods(self, metric, period, **kw):
@@ -69,7 +87,12 @@ class Toolbox:
     def distributor_brief(self, distributor_id, lang="en"):
         self._cap()
         B = dbrief.build(self.policy, self.session, distributor_id, lang)
-        self._rec("distributor_brief", {"distributor_id": distributor_id, "lang": lang}, rows=len(B["queries"]), qid=",".join(q["query_id"] for q in B["queries"]))
+        self._rec(
+            "distributor_brief",
+            {"distributor_id": distributor_id, "lang": lang},
+            rows=len(B["queries"]),
+            qid=",".join(q["query_id"] for q in B["queries"]),
+        )
         return B
 
     def region_pack(self, **kw):
@@ -90,9 +113,10 @@ class Toolbox:
     def route_to_data_team(self, question, reason, tried=None):
         self._rec("route_to_data_team", {"reason": reason})
         return {
-            "to": "data-team@client.example (mock)", "subject": f"Analyst could not answer safely: {question[:70]}",
+            "to": "data-team@client.example (mock)",
+            "subject": f"Analyst could not answer safely: {question[:70]}",
             "body": f"Question: {question}\nAsked by: {self.policy.role} ({self.policy.user_id}), scope {self.policy.scope_label()}\n"
-                    f"Why the analyst did not answer: {reason}\nAlready tried: {tried or 'intent match only; no metric run'}\n"
-                    f"Data as of: 2026-09-30 (Brazil ends 21 Sep 2026)",
+            f"Why the analyst did not answer: {reason}\nAlready tried: {tried or 'intent match only; no metric run'}\n"
+            f"Data as of: 2026-09-30 (Brazil ends 21 Sep 2026)",
             "status": "draft, not sent",
         }

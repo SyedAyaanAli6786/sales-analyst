@@ -1,4 +1,5 @@
 """Number formatting shared by composer, briefs and the claim check."""
+
 SYM = {"USD": "$", "EUR": "EUR ", "GBP": "GBP ", "INR": "INR ", "BRL": "BRL ", "CAD": "CAD "}
 
 
