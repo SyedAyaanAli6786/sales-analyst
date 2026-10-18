@@ -1,0 +1,1 @@
+Raw, unedited exports of the two Claude Code sessions used for this build (`.jsonl`, one JSON event per line, copied from the tool's own session store). Session 2 was exported while the session was still open, so it ends at the export moment. Nothing here was generated, trimmed or rewritten.
