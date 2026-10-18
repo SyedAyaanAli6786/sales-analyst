@@ -1,75 +1,93 @@
-# Optional: regenerates docs/screens with headless Chromium. Needs `pip install playwright` and a running `make run`.
-import glob
+"""Optional: regenerate docs/screens with headless Chromium.
+
+Needs `pip install playwright` (and `playwright install chromium`, or set CHROMIUM_PATH to an existing browser)
+and a running app (`make run`). Usage: python tools/screenshots.py
+"""
+
+import os
 
 from playwright.sync_api import sync_playwright
 
-exe = (
-    glob.glob("/home/ayaan/.cache/ms-playwright/chromium-1228/*/chrome")[0]
-    if glob.glob("/home/ayaan/.cache/ms-playwright/chromium-1228/*/chrome")
-    else None
-)
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
-    pg = b.new_page(viewport={"width": 1100, "height": 900})
-    errs = []
-    pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    pg.on("pageerror", lambda e: errs.append(str(e)))
-    base = "http://127.0.0.1:8000/"
+BASE_URL = os.environ.get("APP_URL", "http://127.0.0.1:8000/")
+OUT_DIR = "docs/screens"
+DESKTOP, PHONE = (1100, 900), (360, 800)
 
-    def shot(name, w=1100, h=900, full=True):
-        pg.set_viewport_size({"width": w, "height": h})
-        pg.wait_for_timeout(400)
-        pg.screenshot(path=f"docs/screens/{name}.png", full_page=full)
 
-    # hero 3: sales head asks total sales
-    pg.goto(base + "?as=U002")
-    pg.wait_for_timeout(600)
-    pg.fill("#q", "total company sales this year")
-    pg.click("button[type=submit]")
-    pg.wait_for_selector(".headline")
-    pg.wait_for_timeout(500)
-    pg.check("[data-both]")
-    shot("01-ask-sales-both")
-    # hero 1: TM brief marathi
-    pg.goto(base + "?as=U042&tab=brief")
-    pg.wait_for_selector("#dsel")
-    pg.select_option("#lsel", "mr")
-    pg.wait_for_selector("#copy")
-    pg.wait_for_timeout(500)
-    shot("02-brief-D1100-marathi")
-    # hero 2: RSM pack
-    pg.goto(base + "?as=U005&tab=pack")
-    pg.wait_for_selector(".list")
-    shot("03-monday-pack-br-south")
-    # bridge
-    pg.goto(base + "?as=U002&tab=bridge")
-    pg.wait_for_selector("svg")
-    shot("04-bridge-india-q2")
-    # health
-    pg.goto(base + "?as=U002&tab=health")
-    pg.wait_for_selector("table")
-    shot("05-data-health")
-    # guardrail
-    pg.goto(base + "?as=U022")
-    pg.wait_for_timeout(500)
-    pg.fill("#q", "What were sales in BR-S02?")
-    pg.click("button[type=submit]")
-    pg.wait_for_selector(".refuse")
-    shot("06-refusal")
-    # mobile 360 dark
-    pg.emulate_media(color_scheme="dark")
-    pg.goto(base + "?as=U042&tab=brief")
-    pg.wait_for_selector("#copy")
-    shot("07-brief-mobile-dark", 360, 800)
-    pg.goto(base + "?as=U005&tab=pack")
-    pg.wait_for_selector(".list")
-    shot("08-pack-mobile-dark", 360, 800)
-    pg.goto(base + "?as=U002")
-    pg.wait_for_timeout(500)
-    pg.fill("#q", "return rate in BR-South FY26")
-    pg.click("button[type=submit]")
-    pg.wait_for_selector(".headline")
-    shot("09-ask-returns-mobile-dark", 360, 800)
-    ov = pg.evaluate("document.documentElement.scrollWidth")
-    print("scrollWidth at 360:", ov, "errors:", errs)
-    b.close()
+class Shooter:
+    """One browser page that saves screenshots and collects console errors."""
+
+    def __init__(self, page):
+        self.page, self.errors = page, []
+        page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: self.errors.append(str(e)))
+
+    def open(self, query: str = "", wait_for: str | None = None):
+        self.page.goto(BASE_URL + query)
+        if wait_for:
+            self.page.wait_for_selector(wait_for)
+        else:
+            self.page.wait_for_timeout(500)
+
+    def ask(self, question: str, wait_for: str):
+        self.page.fill("#q", question)
+        self.page.click("button[type=submit]")
+        self.page.wait_for_selector(wait_for)
+
+    def shot(self, name: str, size=DESKTOP):
+        self.page.set_viewport_size({"width": size[0], "height": size[1]})
+        self.page.wait_for_timeout(400)
+        self.page.screenshot(path=f"{OUT_DIR}/{name}.png", full_page=True)
+
+
+def desktop_shots(s: Shooter):
+    s.open("?as=U002")  # sales head: total sales, both definitions
+    s.ask("total company sales this year", ".headline")
+    s.page.wait_for_timeout(500)
+    s.page.check("[data-both]")
+    s.shot("01-ask-sales-both")
+
+    s.open("?as=U042&tab=brief", "#dsel")  # territory manager: brief in Marathi
+    s.page.select_option("#lsel", "mr")
+    s.page.wait_for_selector("#copy")
+    s.page.wait_for_timeout(500)
+    s.shot("02-brief-D1100-marathi")
+
+    s.open("?as=U005&tab=pack", ".list")  # regional manager: Monday pack
+    s.shot("03-monday-pack-br-south")
+
+    s.open("?as=U002&tab=bridge", "svg")
+    s.shot("04-bridge-india-q2")
+
+    s.open("?as=U002&tab=health", "table")
+    s.shot("05-data-health")
+
+    s.open("?as=U022")  # guardrail: a refusal
+    s.ask("What were sales in BR-S02?", ".refuse")
+    s.shot("06-refusal")
+
+
+def phone_dark_shots(s: Shooter):
+    s.page.emulate_media(color_scheme="dark")
+    s.open("?as=U042&tab=brief", "#copy")
+    s.shot("07-brief-mobile-dark", PHONE)
+    s.open("?as=U005&tab=pack", ".list")
+    s.shot("08-pack-mobile-dark", PHONE)
+    s.open("?as=U002")
+    s.ask("return rate in BR-South FY26", ".headline")
+    s.shot("09-ask-returns-mobile-dark", PHONE)
+
+
+def main():
+    executable = os.environ.get("CHROMIUM_PATH")
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=executable) if executable else p.chromium.launch()
+        shooter = Shooter(browser.new_page(viewport={"width": DESKTOP[0], "height": DESKTOP[1]}))
+        desktop_shots(shooter)
+        phone_dark_shots(shooter)
+        width = shooter.page.evaluate("document.documentElement.scrollWidth")
+        print("scrollWidth at 360:", width, "errors:", shooter.errors)
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
