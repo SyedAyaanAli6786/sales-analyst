@@ -68,22 +68,24 @@ def table(s, rows, x, y, w, col_w, size=13, h=0.38):
 
 # 1
 s = slide(
-    "1. The ask and our answer",
-    "Agree with the destination. Disagree with the scope and the sequence.",
-    "The CDO wants an always-on analyst for all of sales: in chat, in meetings, by voice. We agree an analyst is worth building. We disagree with 'ask anything, everywhere' as the first step, because the 2025 bot tried that and failed on data, definitions and permissions. We build one governed analyst over certified metrics and start with two problems: distributor risk and credit visibility, and one trusted number.",
+    "1. The problem and the ask",
+    "The first sales bot failed in front of the CEO. The ask is a better one; our answer is a narrower, governed one.",
+    "Open on the failure, then the ask. The 2025 bot reported global sales about thirteen times too high by adding rupees, reais and dollars; territory managers could see each other's numbers; non-English questions were mostly not answered. The CDO wants an always-on analyst for all of sales, in chat, meetings and by voice. We agree the destination and disagree with the scope and sequence: one governed analyst over certified metrics, starting with two problems.",
 )
 tb(
     s,
     0.6,
     2.4,
     5.8,
-    3.5,
+    3.8,
     [
-        "The ask",
-        "Anything, everywhere: chat, meetings, voice, every question, every role.",
+        "What happened",
+        "Global sales shown about 13x too high: currencies were added together.",
+        "One service account could see everything; scope lived in the prompt.",
+        "Non-English questions answered 16% of the time.",
         "",
-        "Our answer",
-        "One governed analyst. Certified metrics. Permissions in the data layer. A freshness gate. It abstains and routes when it cannot answer safely. First output is a page (pre-visit brief, Monday pack); chat is for follow-up.",
+        "The ask",
+        "An always-on analyst for all of sales: chat, meetings, voice, every question, every role.",
     ],
     18,
 )
@@ -92,11 +94,14 @@ tb(
     7.0,
     2.4,
     5.7,
-    3.5,
+    3.8,
     [
+        "Our answer",
+        "One governed analyst over certified metrics. Permissions in the data layer. A freshness gate. It abstains and routes when it cannot answer safely.",
+        "",
         "Two problems first",
-        "1. Distributor risk and credit visibility: overdue, pending credits, stock that will come back, who stopped buying.",
-        "2. One trusted number: gross, net and return rate, each with its definition, and a bridge between Sales Ops and Finance.",
+        "1. Distributor risk and credit visibility.",
+        "2. One trusted number, with its definition.",
         "",
         "Deferred, and said so: forecasting, voice, meeting-join.",
     ],
@@ -207,46 +212,51 @@ tb(
 )
 # 6
 s = slide(
-    "6. Options compared",
-    "A governed layer with one tool-calling analyst scores highest on what interviewees asked for.",
-    "Scores are my judgement from the interviews, 1 to 5, not measured. The honest trade-off: D covers fewer questions than 'anything', needs the two teams to accept two labelled definitions, and every new question type needs a certified metric.",
+    "6. The workflows we isolated",
+    "Four workflows carry the pain. One analyst serves all four, and guardrails apply to every one.",
+    "Walk the table by row. Each workflow has a person, a moment, a pain that shows up in the data, and a specific thing the prototype gives them. The first three are the product; the fourth, scope and refusal, applies to all of them and is what the old bot lacked. Chat is for follow-up, not the front door: a Vidarbha territory manager said 'I don't need a robot. I need the page.'",
 )
 table(
     s,
     [
-        ["Criterion", "A Dashboards", "B Raw text-to-SQL", "C Multi-agent", "D Governed + briefs"],
-        ["Trusted number", 2, 1, 4, 5],
-        ["Permission safety", 4, 1, 4, 5],
-        ["Field usability", 1, 3, 3, 4],
-        ["Unplanned questions", 1, 4, 4, 3],
-        ["Time to first value", 4, 5, 2, 3],
-        ["Cost to run", 3, 2, 1, 4],
-        ["Maintainability", 2, 1, 2, 4],
-        ["Total of 35", 17, 17, 20, 28],
+        ["Workflow", "Who and when", "Pain today", "What the analyst gives"],
+        [
+            "1. Pre-visit brief",
+            "Territory manager, before a distributor visit",
+            "Credits, overdue and lapsed buyers found by phone calls and spreadsheets",
+            "One page: credits vs the 30-day policy, overdue by age, stopped buying (self vs own last year), copy as message in 4 languages",
+        ],
+        [
+            "2. Monday pack",
+            "Regional sales manager, weekly call",
+            "Risk surfaces after the fact; returns invisible until the trucks arrive",
+            "Ranked attention list, one reason per row; stock-gap screen; Brazil staleness banner; CSV",
+        ],
+        [
+            "3. One trusted number",
+            "Sales Head and Finance, reviews",
+            "Two correct numbers, a 20-minute argument",
+            "Both definitions side by side with owners; Sales Ops to Finance bridge, step by step",
+        ],
+        [
+            "4. Guardrails",
+            "Everyone, every question",
+            "One account saw everything; wrong answers sounded sure",
+            "Scope enforced in the data layer; refusals name the rule; abstain and route for forecasts and causes",
+        ],
     ],
     0.6,
     2.2,
     12.1,
-    [3.7, 2.1, 2.3, 1.9, 2.1],
-    14,
-    0.44,
-)
-tb(
-    s,
-    0.6,
-    6.7,
-    12,
-    0.7,
-    "Trade-off: D answers fewer questions than 'anything'. It makes the Sales Ops vs Finance difference visible instead of deciding it.",
-    14,
-    False,
-    MUTED,
+    [2.2, 2.7, 3.2, 4.0],
+    13,
+    0.95,
 )
 # 7
 s = slide(
-    "7. The chosen design",
+    "7. The solution: one governed analyst",
     "One tool-calling agent over certified metrics, with permissions and freshness enforced in code.",
-    "Left to right: the question comes from chat, the page or a voice stub. One agent chooses among eight tools. Tools only compile certified metrics to SQL in code. The scoped session removes rows and columns before any query. The freshness gate reads the load log. The answer is a structured payload; any model phrasing is checked so every number appears in the payload.",
+    "We scored four options (dashboards 17 of 35, raw text-to-SQL 17, multi-agent 20, governed layer with briefs 28; my judgement from interviews, not measured). The honest trade-off: the governed layer covers fewer questions than 'anything', needs the two teams to accept two labelled definitions, and every new question type needs a certified metric. Left to right: the question comes from chat, the page or a voice stub. One agent chooses among eight tools. Tools only compile certified metrics to SQL in code. The scoped session removes rows and columns before any query. The freshness gate reads the load log. The answer is a structured payload; any model phrasing is checked so every number appears in the payload.",
 )
 for i, (h, b) in enumerate(
     [
@@ -260,6 +270,17 @@ for i, (h, b) in enumerate(
 ):
     tb(s, 0.6 + (i % 3) * 4.1, 2.4 + (i // 3) * 2.2, 3.9, 0.5, h, 22, True, ACCENT)
     tb(s, 0.6 + (i % 3) * 4.1, 2.95 + (i // 3) * 2.2, 3.9, 1.5, b, 15)
+tb(
+    s,
+    0.6,
+    6.6,
+    12.1,
+    0.6,
+    "Considered, scored 1 to 5 on seven criteria from the interviews (judgement, not measured): dashboards 17 of 35, raw text-to-SQL 17, multi-agent 20, governed layer with briefs 28. Trade-off: it answers fewer questions than 'anything'.",
+    12,
+    False,
+    MUTED,
+)
 # 8
 s = slide(
     "8. The product",
@@ -287,7 +308,7 @@ tb(
 s = slide(
     "9. Proof",
     "On 50 gold questions: 50 right vs 6, no permission leaks vs 8 of 8.",
-    "Gold answers are computed independently in pandas with a raw-SQL second pass. The old-bot replica gives 25 wrong numbers with no caveat. Be candid: I wrote the questions and fixed five bugs the eval found, so the 50 is a floor on what I tested. A paraphrase probe was 16/20 on its first run. The LLM engine is untested without a key. Baseline times are interview statements; measured latency is the 'after'.",
+    "Gold answers are computed independently in pandas with a raw-SQL second pass. The old-bot replica gives 25 wrong numbers with no caveat. Be candid: I wrote the questions and fixed five bugs the eval found, so the 50 is a floor on what I tested. A paraphrase probe was 16/20 on its first run. The LLM engine has never been run against the live API; its tool loop is tested with a stub. Baseline times are interview statements; measured latency is the 'after'.",
 )
 bignums(
     s,
@@ -306,7 +327,7 @@ tb(
     12,
     1.6,
     [
-        "Honest limits: same author wrote questions and analyst; paraphrase probe 16/20 on first run; offline parser is rule-based; LLM engine untested.",
+        "Honest limits: same author wrote questions and analyst; paraphrase probe 16/20 on first run; offline parser is rule-based; LLM engine never run against the live API.",
         "Exposures made visible, not benefits realised: BR-South returns $14.45M; India pending credits 93 ($1.33M); Brazil 90+ days $6.27M; 3-point growth swing from the date basis.",
     ],
     14,
