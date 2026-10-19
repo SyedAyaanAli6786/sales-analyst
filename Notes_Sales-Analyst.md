@@ -288,4 +288,3 @@ README must contain, in order: the one-paragraph decision, a 3-command quick sta
 - [ ] README, notes, pilot design, integration doc, deck and video script are complete and consistent with the eval numbers.
 - [ ] No secrets, no committed API keys, no copied text.
 
-At the end, give the candidate a short handover: what was built, the headline eval numbers, what is mocked, what is left, and the exact steps to export the chat history, record the video, push the private repo, invite the GitHub account named in the invitation email and fill in the submission form before the deadline.
