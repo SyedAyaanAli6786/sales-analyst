@@ -81,4 +81,4 @@ Mocked: identity (the client sends a `user_id`; real: SSO mapped to `users_and_r
 - No exploratory SQL, no forecasting, no meeting or voice integration.
 - The UI was checked with headless Chromium at 360 px and in dark mode (no horizontal overflow). It has not had a screen-reader or real-device pass.
 
-Screenshots are in `docs/screens/`. Documents: `docs/ARCHITECTURE.md` (code map, invariants, how to extend), `docs/NOTES.md` (research, assumptions, open questions), `docs/PILOT.md`, `docs/INTEGRATION.md`, `docs/DECK.md`, `docs/VIDEO_SCRIPT.md`, `docs/BUILD_LOG.md`.
+Screenshots are in `docs/screens/`. Documents: `docs/ARCHITECTURE.md` (code map, invariants, how to extend), `docs/NOTES.md` (research, assumptions, open questions), `docs/PILOT.md`, `docs/INTEGRATION.md`, `docs/DECK.md`, `docs/BUILD_LOG.md`.

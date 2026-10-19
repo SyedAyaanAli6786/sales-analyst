@@ -27,7 +27,7 @@ Checked headless: no horizontal overflow at 360 px, dark mode renders. Not done:
 `agent/llm.py` (tool-choosing LLM engine with a numeric claim check) and `integrations/chat_webhook.py`, a browser Web Speech button. The LLM engine was written with no API key and **has not been run**. Exploratory SQL was not built.
 
 ## Phase 6: documents
-README, NOTES, PILOT, INTEGRATION, DECK, VIDEO_SCRIPT, CHAT_HISTORY_README, `deck/sales_analyst_deck.pptx`.
+README, NOTES, PILOT, INTEGRATION, DECK, CHAT_HISTORY_README, `deck/sales_analyst_deck.pptx`.
 Still open: native review of translations; a screen-reader pass; running the LLM engine against a real key; confirming the Brazil receivables snapshot with the client.
 
 ## Phase 7: code structure (18 Oct)
